@@ -1100,12 +1100,13 @@ cats.forEach(function(c){
 var pool=byCat[c].slice(),want=alloc[c];
 pool.sort(function(a,b){return a.niveau-b.niveau});
 var n1=pool.filter(function(q){return q.niveau===1}).length,n2=pool.filter(function(q){return q.niveau===2}).length,n3=pool.filter(function(q){return q.niveau===3}).length;
-var w1=Math.round(want*n1/pool.length),w3=Math.round(want*n3/pool.length),w2=want-w1-w3;
+var w1=Math.min(want,Math.round(want*n1/pool.length)),w3=Math.min(want-w1,Math.round(want*n3/pool.length)),w2=Math.max(0,want-w1-w3);
 var take=[];
 [ [1,w1],[2,w2],[3,w3] ].forEach(function(t){
 var lvl=pool.filter(function(q){return q.niveau===t[0]});lvl=shuffle(lvl);
 take=take.concat(lvl.slice(0,Math.min(t[1],lvl.length)));
 });
+if(take.length>want)take=shuffle(take).slice(0,want);
 if(take.length<want){var rest=pool.filter(function(q){return take.indexOf(q)<0});rest=shuffle(rest);take=take.concat(rest.slice(0,want-take.length))}
 picked=picked.concat(take);
 });
