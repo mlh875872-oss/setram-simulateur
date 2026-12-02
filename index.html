@@ -7,59 +7,60 @@
 <style>
 :root{--bg:#0f172a;--card:#1e293b;--card2:#273549;--txt:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;--ok:#22c55e;--ko:#ef4444;--warn:#f59e0b;--line:#334155}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.55}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px;position:sticky;top:0;z-index:10}
-header h1{font-size:1.05rem;font-weight:700;color:var(--acc)}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-nav button{background:transparent;border:1px solid var(--line);color:var(--mut);padding:8px 12px;border-radius:8px;font-size:.85rem;cursor:pointer}
+html{font-size:18px}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.55;font-size:1rem}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 14px;position:sticky;top:0;z-index:10}
+header h1{font-size:1.25rem;font-weight:700;color:var(--acc)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+nav button{background:transparent;border:1px solid var(--line);color:var(--mut);padding:12px 16px;min-height:56px;border-radius:10px;font-size:1rem;cursor:pointer;flex:1;min-width:100px}
 nav button.on{background:var(--acc);color:#082f49;border-color:var(--acc);font-weight:700}
-main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;animation:fi .25s ease}
+main{max-width:820px;margin:0 auto;padding:16px 12px 60px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px;margin-bottom:14px;animation:fi .25s ease}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-h2{font-size:1.15rem;margin-bottom:10px}
-h3{font-size:1rem;margin:12px 0 6px;color:var(--acc)}
-.mut{color:var(--mut);font-size:.9rem}
-.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:10px;background:var(--acc);color:#082f49;text-align:center}
+h2{font-size:1.4rem;margin-bottom:12px}
+h3{font-size:1.15rem;margin:14px 0 8px;color:var(--acc)}
+.mut{color:var(--mut);font-size:1rem}
+.btn{display:block;width:100%;padding:16px;min-height:58px;border:none;border-radius:12px;font-size:1.15rem;font-weight:700;cursor:pointer;margin-top:12px;background:var(--acc);color:#082f49;text-align:center}
 .btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
 .btn.warn{background:var(--warn);color:#451a03}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px}.row .btn{margin-top:10px}
-.choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.choice{display:flex;align-items:center;gap:12px;background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:14px;font-size:1.05rem;cursor:pointer;text-align:left;color:var(--txt);width:100%}
-.choice .lab{flex:0 0 34px;height:34px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.choice{display:flex;align-items:center;gap:14px;background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:16px;min-height:62px;font-size:1.2rem;cursor:pointer;text-align:left;color:var(--txt);width:100%}
+.choice .lab{flex:0 0 42px;height:42px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem}
 .choice.ok{border-color:var(--ok);background:#052e16}
 .choice.ok .lab{background:var(--ok);color:#052e16}
 .choice.ko{border-color:var(--ko);background:#450a0a}
 .choice.ko .lab{background:var(--ko);color:#fff}
 .choice:disabled{cursor:default}
-.enonce{font-size:1.15rem;font-weight:600;margin:8px 0 2px;white-space:pre-wrap}
+.enonce{font-size:1.3rem;font-weight:600;margin:10px 0 4px;white-space:pre-wrap}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
-.tag{font-size:.75rem;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--mut)}
+.tag{font-size:.9rem;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:5px 12px;color:var(--mut)}
 .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--mut)}
 .timer.over{color:var(--warn)}
-.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
 .bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
-.fb{border-left:4px solid var(--acc);background:var(--card2);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px}
+.fb{border-left:4px solid var(--acc);background:var(--card2);border-radius:0 10px 10px 0;padding:14px;margin-top:14px;font-size:1.05rem}
 .fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--ko)}
 .fb ol{margin:6px 0 6px 20px}.fb li{margin-bottom:4px}
-.kbox{background:#082f49;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+.kbox{background:#082f49;border-radius:8px;padding:12px;margin-top:8px;font-size:1rem}
 .kbox b{color:var(--acc)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:12px 0}
-.grid button{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-weight:700;cursor:pointer;font-size:.95rem}
+.grid button{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-weight:700;cursor:pointer;font-size:1.05rem;min-height:48px}
 .grid button.done{background:var(--ok);color:#052e16;border-color:var(--ok)}
 .grid button.cur{outline:3px solid var(--acc)}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase}
-.big{font-size:2.6rem;font-weight:800;color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:1rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600;font-size:.9rem;text-transform:uppercase}
+.big{font-size:3rem;font-weight:800;color:var(--acc)}
 .center{text-align:center}
 .fiche ul{margin:6px 0 6px 20px}.fiche li{margin-bottom:6px}
 .cats{display:flex;flex-direction:column;gap:8px}
-select{width:100%;padding:13px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-size:1rem;margin-top:6px}
-.notice{background:#422006;border:1px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:12px}
+select{width:100%;padding:15px;min-height:56px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-size:1.1rem;margin-top:6px}
+.notice{background:#422006;border:1px solid var(--warn);border-radius:10px;padding:12px;font-size:1rem;margin-bottom:12px}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:1.15em;letter-spacing:1px}
-footer{text-align:center;color:var(--mut);font-size:.75rem;padding:16px}
-@media(max-width:480px){.enonce{font-size:1.05rem}.choice{font-size:1rem;padding:12px}}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:16px}
+@media(max-width:480px){html{font-size:17px}}
 </style>
 </head>
 <body>
@@ -74,7 +75,7 @@ footer{text-align:center;color:var(--mut);font-size:.75rem;padding:16px}
 </nav>
 </header>
 <main id="screen"></main>
-<footer>Entrainement psychotechnique - fonctionne hors connexion - aucune donnee envoyee</footer>
+<footer>Entraînement psychotechnique - fonctionne hors connexion - aucune donnée envoyée</footer>
 <script>
 /* ================================================================
    ZONE QUESTIONS - modifiable sans toucher au reste du code.
@@ -84,86 +85,206 @@ footer{text-align:center;color:var(--mut);font-size:.75rem;padding:16px}
    piege, regle, faux [pourquoi chaque mauvais choix est faux] }
    ================================================================ */
 const CATS = [
-"Suites numeriques",
-"Suites alphabetiques",
+"Suites numériques",
+"Suites alphabétiques",
 "Intrus et classements",
-"Deduction logique",
+"Déduction logique",
 "Comparaison de symboles et chiffres",
 "Concentration et rapidite"
 ];
 const QUESTIONS = [
-{id:1,categorie:0,niveau:1,temps:30,enonce:"Completez la suite : 4 - 9 - 14 - 19 - ?",choix:["24","23","25","29"],bonne:0,
-explication:["Calculez l'ecart entre deux nombres voisins : 9 - 4 = 5.","Verifiez : 14 - 9 = 5 et 19 - 14 = 5. L'ecart est constant : +5.","Ajoutez 5 au dernier : 19 + 5 = 24."],
-methode:"Toujours commencer par soustraire deux termes voisins pour trouver l'ecart.",
-piege:"Se presser et repondre 23 en comptant +4 de tete.",
-regle:"Ecart constant = additionner toujours le meme nombre.",
-faux:["","23 = +4 : mauvais ecart, verifiez 9 - 4 = 5.","25 = +6 : l'ecart est 5, pas 6.","29 = +10 : on ajoute 5 une seule fois."]},
-{id:2,categorie:0,niveau:2,temps:45,enonce:"Completez la suite : 3 - 5 - 9 - 17 - ?",choix:["33","31","34","25"],bonne:0,
-explication:["Ecarts : 5-3=2, 9-5=4, 17-9=8.","Les ecarts doublent : 2, 4, 8, donc le suivant est 16.","17 + 16 = 33."],
-methode:"Si l'ecart n'est pas constant, regardez comment l'ecart lui-meme change (ici il double).",
-piege:"Repondre 25 en prolongeant +8 : l'ecart change a chaque etape.",
-regle:"Quand les ecarts doublent, doublez le dernier ecart avant d'ajouter.",
-faux:["","31 = +14 : l'ecart double, il ne monte pas de 6.","34 = 17 x 2 : on ajoute l'ecart, on ne multiplie pas le terme.","25 = +8 : le nouvel ecart est 16, pas 8."]},
-{id:3,categorie:1,niveau:1,temps:30,enonce:"Completez la suite : C - F - I - L - ?",choix:["O","M","N","P"],bonne:0,
+{id:1,categorie:0,niveau:1,temps:30,enonce:"Complétez la suite : 4 - 9 - 14 - 19 - ?",choix:["24","23","25","29"],bonne:0,
+explication:["Calculez l'écart entre deux nombres voisins : 9 - 4 = 5.","Vérifiez : 14 - 9 = 5 et 19 - 14 = 5. L'écart est constant : +5.","Ajoutez 5 au dernier : 19 + 5 = 24."],
+methode:"Toujours commencer par soustraire deux termes voisins pour trouver l'écart.",
+piege:"Se presser et répondre 23 en comptant +4 de tête.",
+regle:"Écart constant = additionner toujours le même nombre.",
+faux:["","23 = +4 : mauvais écart, vérifiez 9 - 4 = 5.","25 = +6 : l'écart est 5, pas 6.","29 = +10 : on ajoute 5 une seule fois."]},
+{id:2,categorie:0,niveau:2,temps:45,enonce:"Complétez la suite : 3 - 5 - 9 - 17 - ?",choix:["33","31","34","25"],bonne:0,
+explication:["Écarts : 5-3=2, 9-5=4, 17-9=8.","Les écarts doublent : 2, 4, 8, donc le suivant est 16.","17 + 16 = 33."],
+methode:"Si l'écart n'est pas constant, regardez comment l'écart lui-même change (ici il double).",
+piege:"Répondre 25 en prolongeant +8 : l'écart change à chaque etape.",
+regle:"Quand les écarts doublent, doublez le dernier écart avant d'ajouter.",
+faux:["","31 = +14 : l'écart double, il ne monte pas de 6.","34 = 17 x 2 : on ajoute l'écart, on ne multiplie pas le terme.","25 = +8 : le nouvel écart est 16, pas 8."]},
+{id:3,categorie:1,niveau:1,temps:30,enonce:"Complétez la suite : C - F - I - L - ?",choix:["O","M","N","P"],bonne:0,
 explication:["Remplacez par les positions : C=3, F=6, I=9, L=12.","On avance de 3 en 3 dans l'alphabet.","12 + 3 = 15, et la 15e lettre est O."],
 methode:"Ecrire A=1...Z=26 au brouillon, puis convertir les lettres en nombres.",
 piege:"Compter les lettres intermediaires au lieu des positions et tomber sur N.",
-regle:"Convertissez les lettres en positions, puis cherchez l'ecart.",
-faux:["","M = +1 : l'ecart est de 3 positions.","N = +2 : l'ecart est de 3 positions.","P = +4 : l'ecart est de 3 positions."]},
-{id:4,categorie:1,niveau:2,temps:60,enonce:"Completez la suite : A - C - F - J - ?",choix:["O","N","P","M"],bonne:0,
-explication:["Positions : A=1, C=3, F=6, J=10.","Ecarts : +2, +3, +4. Ils augmentent de 1 a chaque fois.","Ecart suivant : +5, donc 10 + 5 = 15 = O."],
-methode:"Quand l'ecart change, ecrivez la liste des ecarts : souvent +1 de plus a chaque pas.",
-piege:"Additionner toujours le meme ecart (+4) et repondre N.",
-regle:"Ecart qui grandit de 1 : ajoutez le dernier ecart + 1.",
-faux:["","N = +4 : l'ecart grandit, il devient +5.","P = +6 : l'ecart passe de +4 a +5, pas a +6.","M = +3 : l'ecart augmente, il ne diminue pas."]},
+regle:"Convertissez les lettres en positions, puis cherchez l'écart.",
+faux:["","M = +1 : l'écart est de 3 positions.","N = +2 : l'écart est de 3 positions.","P = +4 : l'écart est de 3 positions."]},
+{id:4,categorie:1,niveau:2,temps:60,enonce:"Complétez la suite : A - C - F - J - ?",choix:["O","N","P","M"],bonne:0,
+explication:["Positions : A=1, C=3, F=6, J=10.","Écarts : +2, +3, +4. Ils augmentent de 1 à chaque fois.","Écart suivant : +5, donc 10 + 5 = 15 = O."],
+methode:"Quand l'écart change, ecrivez la liste des écarts : souvent +1 de plus à chaque pas.",
+piege:"Additionner toujours le même écart (+4) et répondre N.",
+regle:"Écart qui grandit de 1 : ajoutez le dernier écart + 1.",
+faux:["","N = +4 : l'écart grandit, il devient +5.","P = +6 : l'écart passe de +4 à +5, pas à +6.","M = +3 : l'écart augmente, il ne diminue pas."]},
 {id:5,categorie:2,niveau:1,temps:40,enonce:"Trouvez l'intrus : 12 - 18 - 27 - 36",choix:["27","12","18","36"],bonne:0,
-explication:["Cherchez une propriete commune : 12, 18 et 36 sont pairs.","27 est le seul nombre impair.","Verification : 12, 18 et 36 sont aussi divisibles par 6 ; 27 ne l'est pas. 27 est bien l'intrus."],
-methode:"Testez les proprietes simples d'abord : pair/impair, puis les multiples.",
-piege:"Choisir un nombre au hasard sans verifier que les trois autres partagent la propriete.",
-regle:"L'intrus est le seul a ne pas avoir la propriete des trois autres.",
+explication:["Cherchez une propriété commune : 12, 18 et 36 sont pairs.","27 est le seul nombre impair.","Vérification : 12, 18 et 36 sont aussi divisibles par 6 ; 27 ne l'est pas. 27 est bien l'intrus."],
+methode:"Testez les propriétés simples d'abord : pair/impair, puis les multiples.",
+piege:"Choisir un nombre au hasard sans vérifier que les trois autres partagent la propriété.",
+regle:"L'intrus est le seul à ne pas avoir la propriété des trois autres.",
 faux:["","12 est pair et divisible par 6, comme 18 et 36.","18 est pair et divisible par 6, comme 12 et 36.","36 est pair et divisible par 6, comme 12 et 18."]},
 {id:6,categorie:2,niveau:2,temps:60,enonce:"On range du plus petit au plus grand : 1/3 - 3/8 - 0,39 - 2/5. Quel nombre arrive en 3e position ?",choix:["0,39","2/5","3/8","1/3"],bonne:0,
-explication:["Convertissez tout en decimales : 1/3 = 0,333... ; 3/8 = 0,375 ; 0,39 ; 2/5 = 0,4.","Ordre croissant : 0,333 < 0,375 < 0,39 < 0,4.","La 3e position est 0,39."],
-methode:"Convertir les fractions en decimales (diviser le haut par le bas) puis comparer normalement.",
+explication:["Convertissez tout en décimales : 1/3 = 0,333... ; 3/8 = 0,375 ; 0,39 ; 2/5 = 0,4.","Ordre croissant : 0,333 < 0,375 < 0,39 < 0,4.","La 3e position est 0,39."],
+methode:"Convertir les fractions en décimales (diviser le haut par le bas) puis comparer normalement.",
 piege:"Comparer les fractions sans les convertir et se tromper d'ordre.",
-regle:"Fractions et decimales melangees : tout convertir avant de classer.",
+regle:"Fractions et décimales mélangées : tout convertir avant de classer.",
 faux:["","2/5 = 0,4 : c'est le plus grand, il arrive 4e.","3/8 = 0,375 : il arrive 2e.","1/3 = 0,333... : c'est le plus petit, il arrive 1er."]},
 {id:7,categorie:3,niveau:1,temps:40,enonce:"Tous les conducteurs de la ligne 3 portent un gilet. Karim conduit la ligne 3. Que peut-on affirmer ?",choix:["Karim porte un gilet","Karim ne porte pas de gilet","On ne peut rien affirmer","Karim conduit aussi la ligne 5"],bonne:0,
-explication:["Regle donnee : ligne 3 => gilet, pour TOUS les conducteurs.","Karim est conducteur de la ligne 3, donc la regle s'applique a lui.","Conclusion certaine : Karim porte un gilet."],
-methode:"Appliquer la regle a la personne nommee, sans ajouter d'idee exterieure.",
-piege:"Repondre \"on ne peut rien affirmer\" par mefiance alors que la regle couvre tous les conducteurs.",
-regle:"Tous + il en fait partie = la regle s'applique a lui, c'est certain.",
-faux:["","Faux : la regle impose le gilet a tous les conducteurs de la ligne 3.","Si : la regle concerne tous les conducteurs, donc Karim aussi.","Rien dans l'enonce ne parle de la ligne 5 : c'est une invention."]},
-{id:8,categorie:3,niveau:2,temps:60,enonce:"Au depot : le bus A part avant le bus B. Le bus C part apres le bus B. Le bus D part avant le bus A. Quel bus part en premier ?",choix:["Le bus D","Le bus A","Le bus B","Le bus C"],bonne:0,
-explication:["Ecrivez l'ordre connu : A avant B, C apres B, D avant A.","Chaine complete : D - A - B - C.","Le premier est donc le bus D."],
-methode:"Dessiner une ligne et placer les bus les uns par rapport aux autres, un a un.",
-piege:"Repondre A parce qu'il est cite en premier dans l'enonce.",
-regle:"Pour les ordres : faites un schema, ne resolvez jamais de tete.",
-faux:["","A part apres D, il n'est pas premier.","B part apres A (et donc apres D).","C part apres B : c'est le dernier."]},
-{id:9,categorie:4,niveau:1,temps:25,enonce:"Ces deux codes sont-ils strictement identiques ?\nGHT4821   |   GHT4821",choix:["Oui, identiques","Non, un chiffre change","Non, deux lettres sont inversees","Non, un caractere est en plus"],bonne:0,
-explication:["Comparez caractere par caractere, de gauche a droite : G=G, H=H, T=T, 4=4, 8=8, 2=2, 1=1.","Aucune difference : les codes sont identiques."],
-methode:"Lire les deux codes dans le meme sens, doigt ou curseur sous chaque caractere.",
-piege:"Repondre \"different\" trop vite par habitude des pieges.",
-regle:"Comparer dans le meme ordre, caractere par caractere.",
-faux:["","Aucun chiffre ne change : 4821 = 4821.","Les lettres GHT sont dans le meme ordre.","Les deux codes ont 7 caracteres."]},
-{id:10,categorie:4,niveau:2,temps:35,enonce:"Modele : MZ4735. Une seule de ces copies est differente du modele. Laquelle ?",choix:["MZ4735","MZ4375","MZ4735","MZ4735"],bonne:1,
-explication:["Comparez chaque copie au modele, chiffre par chiffre : MZ4-7-3-5.","Dans MZ4375, le 7 et le 3 sont inverses (43 75 au lieu de 47 35).","Les trois autres copies sont exactes."],
+explication:["Règle donnée : ligne 3 => gilet, pour TOUS les conducteurs.","Karim est conducteur de la ligne 3, donc la règle s'applique à lui.","Conclusion certaine : Karim porte un gilet."],
+methode:"Appliquer la règle à la personne nommee, sans ajouter d'idée extérieure.",
+piege:"Répondre \"on ne peut rien affirmer\" par méfiance alors que la règle couvre tous les conducteurs.",
+regle:"Tous + il en fait partie = la règle s'applique à lui, c'est certain.",
+faux:["","Faux : la règle impose le gilet à tous les conducteurs de la ligne 3.","Si : la règle concerne tous les conducteurs, donc Karim aussi.","Rien dans l'enonce ne parle de la ligne 5 : c'est une invention."]},
+{id:8,categorie:3,niveau:2,temps:60,enonce:"Au dépôt : le bus A part avant le bus B. Le bus C part après le bus B. Le bus D part avant le bus A. Quel bus part en premier ?",choix:["Le bus D","Le bus A","Le bus B","Le bus C"],bonne:0,
+explication:["Ecrivez l'ordre connu : A avant B, C après B, D avant A.","Chaîne complete : D - A - B - C.","Le premier est donc le bus D."],
+methode:"Dessiner une ligne et placer les bus les uns par rapport aux autres, un à un.",
+piege:"Répondre A parce qu'il est cite en premier dans l'enonce.",
+regle:"Pour les ordres : faites un schéma, ne resolvez jamais de tête.",
+faux:["","A part après D, il n'est pas premier.","B part après A (et donc après D).","C part après B : c'est le dernier."]},
+{id:9,categorie:4,niveau:1,temps:25,enonce:"Ces deux codes sont-ils strictement identiques ?\nGHT4821   |   GHT4821",choix:["Oui, identiques","Non, un chiffre change","Non, deux lettres sont inversées","Non, un caractère est en plus"],bonne:0,
+explication:["Comparez caractère par caractère, de gauche à droite : G=G, H=H, T=T, 4=4, 8=8, 2=2, 1=1.","Aucune différence : les codes sont identiques."],
+methode:"Lire les deux codes dans le même sens, doigt ou curseur sous chaque caractère.",
+piege:"Répondre \"différent\" trop vite par habitude des pièges.",
+regle:"Comparer dans le même ordre, caractère par caractère.",
+faux:["","Aucun chiffre ne change : 4821 = 4821.","Les lettres GHT sont dans le même ordre.","Les deux codes ont 7 caractères."]},
+{id:10,categorie:4,niveau:2,temps:35,enonce:"Modèle : MZ4735. Laquelle de ces quatre copies est exacte ?",choix:["MZ4735","MZ4375","MZ4753","NZ4735"],bonne:0,
+explication:["Comparez chaque copie au modèle, caractère par caractère : M-Z-4-7-3-5.","MZ4375 : le 7 et le 3 sont inverses. MZ4753 : le 5 et le 3 sont inverses. NZ4735 : la première lettre change.","Seule MZ4735 est exacte."],
 methode:"Decouper le code en blocs (lettres puis chiffres) et comparer bloc par bloc.",
-piege:"Les inversions de chiffres proches (7 et 3) passent inapercues en lecture rapide.",
-regle:"Mefiez-vous des deux chiffres du milieu : c'est la que se cachent les inversions.",
-faux:["Cette copie est exactement le modele.","","Cette copie est exactement le modele.","Cette copie est exactement le modele."]},
-{id:11,categorie:5,niveau:1,temps:25,enonce:"Combien de fois le chiffre 7 apparait-il dans cette serie ?\n7 2 7 5 7 9 1 7 7 3",choix:["5","4","6","7"],bonne:0,
-explication:["Parcourez la serie en marquant chaque 7 : positions 1, 3, 5, 8 et 9.","Total : 5 fois."],
-methode:"Pointer chaque nombre et compter a voix haute ou sur les doigts, un seul passage.",
-piege:"Compter deux fois les deux 7 qui se suivent a la fin.",
+piege:"Les inversions de chiffres proches (7/3, 5/3) passent inaperçues en lecture rapide.",
+regle:"Méfiez-vous des deux chiffres du milieu : c'est là que se cachent les inversions.",
+faux:["","Le 7 et le 3 sont inverses : MZ4375 au lieu de MZ4735.","Le 5 et le 3 sont inverses : MZ4753 au lieu de MZ4735.","La première lettre change : NZ4735 au lieu de MZ4735."]},
+{id:11,categorie:5,niveau:1,temps:25,enonce:"Combien de fois le chiffre 7 apparaît-il dans cette série ?\n7 2 7 5 7 9 1 7 7 3",choix:["5","4","6","7"],bonne:0,
+explication:["Parcourez la série en marquant chaque 7 : positions 1, 3, 5, 8 et 9.","Total : 5 fois."],
+methode:"Pointer chaque nombre et compter à voix haute ou sur les doigts, un seul passage.",
+piege:"Compter deux fois les deux 7 qui se suivent à la fin.",
 regle:"Un seul passage, en marquant chaque occurrence.",
-faux:["","4 : il manque un 7, probablement parmi les deux qui se suivent.","6 : un chiffre a ete compte deux fois.","7 : confusion avec le chiffre cherche ; il y a 10 nombres dont 5 sept."]},
-{id:12,categorie:5,niveau:2,temps:30,enonce:"Combien de fois le groupe AB apparait-il dans cette serie ?\nA B A C A B A D A B",choix:["3","2","4","5"],bonne:0,
-explication:["Lisez par paires glissantes : AB, BA, AC, CA, AB, BA, AD, DA, AB.","Le groupe AB apparait aux positions 1-2, 5-6 et 9-10.","Total : 3 fois."],
+faux:["","4 : il manque un 7, probablement parmi les deux qui se suivent.","6 : un chiffre à été compte deux fois.","7 : confusion avec le chiffre cherche ; il y a 10 nombres dont 5 sept."]},
+{id:12,categorie:5,niveau:2,temps:30,enonce:"Combien de fois le groupe AB apparaît-il dans cette série ?\nA B A C A B A D A B",choix:["3","2","4","5"],bonne:0,
+explication:["Lisez par paires glissantes : AB, BA, AC, Ça, AB, BA, AD, DA, AB.","Le groupe AB apparaît aux positions 1-2, 5-6 et 9-10.","Total : 3 fois."],
 methode:"Avancer lettre par lettre et ne regarder que la lettre suivante : A suivi de B compte, A suivi d'autre chose ne compte pas.",
-piege:"Compter les A (il y en a 5) au lieu des groupes AB.",
-regle:"Identifier le critere exact (le groupe AB), pas les lettres isolees.",
-faux:["","2 : un groupe AB a ete oublie, verifiez la fin de la serie.","4 : un groupe qui n'est pas AB a ete compte (BA n'est pas AB).","5 : c'est le nombre de A, pas le nombre de groupes AB."]}
+piege:"Compter les A (il y en à 5) au lieu des groupes AB.",
+regle:"Identifier le critère exact (le groupe AB), pas les lettres isolées.",
+faux:["","2 : un groupe AB à été oublie, vérifiez la fin de la série.","4 : un groupe qui n'est pas AB à été compte (BA n'est pas AB).","5 : c'est le nombre de A, pas le nombre de groupes AB."]},
+{id:13,categorie:0,niveau:1,temps:30,enonce:"Complétez la suite : 7 - 12 - 17 - 22 - ?",choix:["27","26","28","32"],bonne:0,
+explication:["Écart : 12 - 7 = 5.","Vérification : 17 - 12 = 5 et 22 - 17 = 5.","22 + 5 = 27."],
+methode:"Soustraire deux voisins pour trouver l'écart constant.",
+piege:"Compter de 5 en 5 en se trompant d'un cran (26 ou 28).",
+regle:"Écart constant : ajoutez toujours le même nombre.",
+faux:["","26 = +4 : l'écart est 5.","28 = +6 : l'écart est 5.","32 = +10 : on ajoute 5 une seule fois."]},
+{id:14,categorie:0,niveau:1,temps:30,enonce:"Un bus compte 50 passagers. A chaque arrêt, 5 descendent : 50 - 45 - 40 - 35 - ?",choix:["30","25","31","34"],bonne:0,
+explication:["Écart : 50 - 45 = 5, la suite descend de 5.","45 - 5 = 40 et 40 - 5 = 35 : ça se confirme.","35 - 5 = 30."],
+methode:"Pour une suite qui descend, soustraire toujours le même écart.",
+piege:"Descendre trop vite de 10 en 10 (25).",
+regle:"Suite qui descend : même méthode, on soustrait l'écart.",
+faux:["","25 = -10 : l'écart est 5, pas 10.","31 = -4 : l'écart est 5.","34 = -1 : l'écart est 5."]},
+{id:15,categorie:0,niveau:1,temps:30,enonce:"Complétez la suite : 2 - 4 - 8 - 16 - ?",choix:["32","24","20","64"],bonne:0,
+explication:["Chaque nombre est le double du précédent : 2x2=4, 4x2=8, 8x2=16.","16 x 2 = 32."],
+methode:"Si l'écart grandit vite, tester la multiplication (ici x2).",
+piege:"Ajouter 8 (24) au lieu de doubler.",
+regle:"Quand ça double, on multiplie par 2, on n'ajoute pas.",
+faux:["","24 = +8 : on double, on n'additionne pas.","20 = +4 : on double le dernier terme.","64 = x4 : on multiplie par 2, pas par 4."]},
+{id:16,categorie:0,niveau:1,temps:35,enonce:"Complétez la suite : 100 - 91 - 82 - 73 - ?",choix:["64","63","65","62"],bonne:0,
+explication:["Écart : 100 - 91 = 9.","91 - 9 = 82 et 82 - 9 = 73 : écart constant de 9.","73 - 9 = 64."],
+methode:"Même avec de grands nombres, soustraire deux voisins.",
+piege:"Se tromper dans la soustraction 73 - 9 (63 ou 65).",
+regle:"Posez la soustraction si nécessaire : 73 - 9 = 64.",
+faux:["","63 = -10 : l'écart est 9.","65 = -8 : l'écart est 9.","62 = -11 : l'écart est 9."]},
+{id:17,categorie:0,niveau:1,temps:35,enonce:"Complétez la suite : 81 - 27 - 9 - 3 - ?",choix:["1","0","3","6"],bonne:0,
+explication:["Chaque nombre est divisé par 3 : 81/3=27, 27/3=9, 9/3=3.","3 / 3 = 1."],
+methode:"Une suite qui chute vite = division. Cherchez le diviseur.",
+piege:"S'arrêter à 0 en pensant qu'on ne peut plus diviser.",
+regle:"Diviseur constant : 3 / 3 = 1, pas 0.",
+faux:["","0 : 3 divisé par 3 fait 1, pas 0.","3 : on divisé encore par 3.","6 = +3 : la suite descend par division."]},
+{id:18,categorie:0,niveau:2,temps:45,enonce:"Complétez la suite : 10 - 11 - 13 - 16 - 20 - ?",choix:["25","24","26","30"],bonne:0,
+explication:["Écarts : +1, +2, +3, +4.","L'écart augmente de 1 à chaque fois : le prochain est +5.","20 + 5 = 25."],
+methode:"Ecrire la liste des écarts : si elle monte de 1, prolongez-la.",
+piege:"Répondre 24 en gardant l'écart +4.",
+regle:"Écarts +1, +2, +3... : le prochain écart continue la série.",
+faux:["","24 = +4 : l'écart monte à +5.","26 = +6 : l'écart est +5.","30 = +10 : l'écart est +5."]},
+{id:19,categorie:0,niveau:2,temps:50,enonce:"Complétez la suite : 2 - 5 - 4 - 10 - 6 - 15 - ?",choix:["8","20","7","9"],bonne:0,
+explication:["Deux suites mélangées : 2, 4, 6 (positions 1-3-5) et 5, 10, 15 (positions 2-4-6).","La première monte de 2, la deuxième de 5.","Le nombre cherche est dans la première : 6 + 2 = 8."],
+methode:"Si les écarts sautillent, lire un terme sur deux : deux suites sont entrelacées.",
+piege:"Répondre 20 en continuant la série des 5, 10, 15 : c'est l'autre série.",
+regle:"Suite qui sautille = deux suites entrelacées, lisez un terme sur deux.",
+faux:["","20 : c'est le terme suivant de l'AUTRE série (15+5).","7 = +1 : la série 2-4-6 monte de 2.","9 : 6+2=8, pas 9."]},
+{id:20,categorie:0,niveau:2,temps:50,enonce:"Complétez la suite : 1 - 3 - 7 - 15 - 31 - ?",choix:["63","62","47","32"],bonne:0,
+explication:["Chaque nombre : le double du précédent + 1. 1x2+1=3, 3x2+1=7, 7x2+1=15, 15x2+1=31.","31 x 2 + 1 = 63."],
+methode:"Tester x2 puis ajuster : ici x2+1 à chaque fois.",
+piege:"Répondre 62 en oubliant le +1.",
+regle:"Combinez : multiplier PUIS ajouter, à chaque etape.",
+faux:["","62 = 31x2 : il manque le +1.","47 = +16 : la règle est x2+1.","32 = +1 : on double d'abord."]},
+{id:21,categorie:0,niveau:2,temps:45,enonce:"Complétez la suite : 1 - 4 - 9 - 16 - 25 - ?",choix:["36","30","35","49"],bonne:0,
+explication:["Ce sont les carrés : 1x1, 2x2, 3x3, 4x4, 5x5.","Le suivant : 6x6 = 36."],
+methode:"Reconnaître les carrés : 1, 4, 9, 16, 25, 36, 49...",
+piege:"Répondre 49 (7x7) en sautant un cran.",
+regle:"1, 4, 9, 16, 25 = carrés. Le suivant est 36.",
+faux:["","30 = +5 : ce sont des carrés, pas +5.","35 = +10 : le prochain carré est 36.","49 = 7x7 : on saute le carré de 6."]},
+{id:22,categorie:0,niveau:2,temps:40,enonce:"Trouvez le nombre manquant : 5 - 9 - ? - 17 - 21",choix:["13","12","14","15"],bonne:0,
+explication:["Écart visible : 21 - 17 = 4 et 9 - 5 = 4.","Écart constant +4 : 9 + 4 = 13.","Vérification : 13 + 4 = 17. Ça colle."],
+methode:"Utiliser les nombres autour du trou pour trouver l'écart, puis vérifier des deux côtés.",
+piege:"Ne pas vérifier que 13 + 4 retombe bien sur 17.",
+regle:"Nombre manquant : trouvez l'écart ailleurs, puis vérifiez des deux côtés.",
+faux:["","12 : 12+4=16, pas 17.","14 : 9+4=13, pas 14.","15 : 15+4=19, pas 17."]},
+{id:23,categorie:0,niveau:2,temps:45,enonce:"Complétez la suite : 2 - 6 - 18 - 54 - ?",choix:["162","108","58","216"],bonne:0,
+explication:["Chaque nombre est multiplie par 3 : 2x3=6, 6x3=18, 18x3=54.","54 x 3 = 162."],
+methode:"Croissance rapide : tester x2, x3... 54x3 = 54+54+54 = 162.",
+piege:"Répondre 108 en faisant 54x2.",
+regle:"Multiplier par 3 = trois fois le nombre.",
+faux:["","108 = 54x2 : le facteur est 3.","58 = +4 : on multiplie par 3.","216 = 54x4 : le facteur est 3."]},
+{id:24,categorie:0,niveau:2,temps:50,enonce:"Complétez la suite : 3 - 5 - 9 - 15 - 23 - ?",choix:["33","31","32","39"],bonne:0,
+explication:["Écarts : +2, +4, +6, +8.","Ils augmentent de 2 : le prochain est +10.","23 + 10 = 33."],
+methode:"Ecrire les écarts : ici ils montent de 2 en 2.",
+piege:"Répondre 31 en gardant +8.",
+regle:"Écarts pairs qui montent : le prochain écart ajoute 2 de plus.",
+faux:["","31 = +8 : le nouvel écart est +10.","32 = +9 : les écarts sont pairs.","39 = +16 : l'écart est +10."]},
+{id:25,categorie:0,niveau:2,temps:40,enonce:"Complétez la suite : 96 - 48 - 24 - 12 - ?",choix:["6","4","8","0"],bonne:0,
+explication:["Chaque nombre est la moitié du précédent : 96/2=48, 48/2=24, 24/2=12.","12 / 2 = 6."],
+methode:"Chute rapide : tester la division par 2.",
+piege:"Répondre 0 en pensant soustraction de 12.",
+regle:"Moitié à chaque fois : 12 / 2 = 6.",
+faux:["","4 = -8 : on divisé par 2.","8 = -4 : on divisé par 2.","0 : 12/2 = 6, pas 0."]},
+{id:26,categorie:0,niveau:2,temps:55,enonce:"Complétez la suite : 4 - 8 - 11 - 22 - 25 - ?",choix:["50","28","47","75"],bonne:0,
+explication:["Deux opérations alternent : x2 puis +3. 4x2=8, 8+3=11, 11x2=22, 22+3=25.","C'est au tour de x2 : 25 x 2 = 50."],
+methode:"Noter l'opération au-dessus de chaque flèche : x2, +3, x2, +3...",
+piege:"Répondre 28 en faisant +3 alors que c'est le tour de x2.",
+regle:"Alternance : respectez le tour de chaque opération.",
+faux:["","28 = +3 : c'est le tour de x2.","47 = 22+25 : la règle est x2/+3.","75 = 25x3 : le facteur est 2."]},
+{id:27,categorie:0,niveau:3,temps:60,enonce:"Complétez la suite : 1 - 8 - 27 - 64 - ?",choix:["125","100","121","216"],bonne:0,
+explication:["Ce sont les cubes : 1x1x1=1, 2x2x2=8, 3x3x3=27, 4x4x4=64.","Le suivant : 5x5x5 = 125."],
+methode:"Apprendre les cubes par cœur : 1, 8, 27, 64, 125, 216.",
+piege:"Confondre avec les carrés (121 = 11x11) ou sauter à 216 (cube de 6).",
+regle:"1, 8, 27, 64 = cubes. Le suivant est 125.",
+faux:["","100 : ni carré ni cube attendu ici, c'est 5x5x5=125.","121 = 11x11 : ce sont des cubes, pas des carrés.","216 = 6x6x6 : on saute le cube de 5."]},
+{id:28,categorie:0,niveau:3,temps:65,enonce:"Complétez la suite : 2 - 3 - 7 - 16 - 32 - ?",choix:["57","48","64","50"],bonne:0,
+explication:["Écarts : +1, +4, +9, +16 : ce sont les carrés 1, 4, 9, 16.","Le carré suivant est 25.","32 + 25 = 57."],
+methode:"Quand les écarts sont 1, 4, 9, 16 : reconnaître les carrés et ajouter 25.",
+piege:"Doubler (64) ou ajouter 16 de nouveau (48).",
+regle:"Écarts = carrés : ajoutez le carré suivant.",
+faux:["","48 = +16 : le nouvel écart est 25.","64 = x2 : les écarts sont des carrés.","50 = +18 : le nouvel écart est 25."]},
+{id:29,categorie:0,niveau:3,temps:65,enonce:"Complétez la suite : 5 - 7 - 11 - 19 - 35 - ?",choix:["67","38","70","32"],bonne:0,
+explication:["Règle : le double moins 3. 5x2-3=7, 7x2-3=11, 11x2-3=19, 19x2-3=35.","35 x 2 - 3 = 67.","(Autre lecture : les écarts 2, 4, 8, 16 doublent, prochain écart 32 : 35+32=67.)"],
+methode:"Tester x2 puis ajuster : ici -3 à chaque fois.",
+piege:"Répondre 70 en oubliant le -3.",
+regle:"x2 puis -3 : faites les deux opérations, dans l'ordre.",
+faux:["","38 = +3 : la règle est x2-3.","70 = 35x2 : il manque le -3.","32 = -3 : on double d'abord."]},
+{id:30,categorie:0,niveau:3,temps:60,enonce:"Complétez la suite : 2 - 3 - 5 - 8 - 13 - ?",choix:["21","18","20","26"],bonne:0,
+explication:["Chaque nombre est la somme des deux précédents : 2+3=5, 3+5=8, 5+8=13.","8 + 13 = 21."],
+methode:"Si ni l'écart ni le facteur ne marchent, additionnez les deux termes précédents.",
+piege:"Répondre 18 en ajoutant seulement 5.",
+regle:"Suite de type Fibonacci : terme = somme des deux d'avant.",
+faux:["","18 = 13+5 : il faut ajouter les deux derniers (8+13).","20 : 8+13=21, pas 20.","26 = 13x2 : on additionne les deux précédents."]},
+{id:31,categorie:0,niveau:3,temps:60,enonce:"Trouvez le nombre manquant : 4 - 12 - 36 - ? - 324",choix:["108","72","144","96"],bonne:0,
+explication:["Facteur visible : 4x3=12 et 12x3=36.","36 x 3 = 108.","Vérification : 108 x 3 = 324. Ça colle."],
+methode:"Chercher le facteur sur les termes visibles, puis vérifier avec le terme après le trou.",
+piege:"Répondre 144 (36x4) sans vérifier avec 324.",
+regle:"Trou au milieu : la réponse doit marcher des deux côtés.",
+faux:["","72 = 36x2 : 72x3=216, pas 324.","144 = 36x4 : 144x3=432, pas 324.","96 : 96x3=288, pas 324."]},
+{id:32,categorie:0,niveau:3,temps:70,enonce:"Complétez la suite : 64 - 32 - 36 - 18 - 22 - ?",choix:["11","26","44","9"],bonne:0,
+explication:["Deux opérations alternent : diviser par 2, puis ajouter 4. 64/2=32, 32+4=36, 36/2=18, 18+4=22.","C'est au tour de /2 : 22 / 2 = 11."],
+methode:"La suite descend puis remonte : signe d'une division alternée avec une addition.",
+piege:"Répondre 26 (+4) alors que c'est le tour de la division.",
+regle:"Montee-descente = deux opérations alternées, respectez le tour.",
+faux:["","26 = +4 : c'est le tour de /2.","44 = x2 : on divisé par 2, on ne multiplie pas.","9 : 22/2 = 11, pas 9."]}
 ];
 </script>
 <script>
@@ -184,7 +305,7 @@ function shuffle(a){var x=a.slice(),i,j;for(i=x.length-1;i>0;i--){j=Math.floor(M
 function shuffleChoices(q){var ord=shuffle([0,1,2,3]);return{order:ord,correctPos:ord.indexOf(q.bonne)}}
 function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function qById(id){for(var i=0;i<QUESTIONS.length;i++)if(QUESTIONS[i].id===id)return QUESTIONS[i];return null}
-function catName(i){return CATS[i]||("Categorie "+i)}
+function catName(i){return CATS[i]||("Catégorie "+i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
 /* Tirage d'examen : proportionnel aux categories, equilibre en niveaux */
@@ -218,7 +339,7 @@ function stopTick(){if(S.tick){clearInterval(S.tick);S.tick=null}}
 var screen_,nav_;
 function go(v){stopTick();S.view=v;render()}
 function setNav(){var b=nav_.querySelectorAll("button");for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-go")===S.view||(S.view==="question"&&b[i].getAttribute("data-go")==="learn")||(S.view==="recap"&&b[i].getAttribute("data-go")==="exam")||(S.view==="results"&&b[i].getAttribute("data-go")==="exam"))?"on":""}
-function notice(){return storeOK?"":'<div class="notice">Sauvegarde indisponible sur cet appareil : l\'application fonctionne, mais votre progression ne sera pas conservee.</div>'}
+function notice(){return storeOK?"":'<div class="notice">Sauvegarde indisponible sur cet appareil : l\'application fonctionne, mais votre progression ne sera pas conservée.</div>'}
 function render(){setNav();var v=S.view;
 if(v==="home")rHome();else if(v==="learn")rLearnSetup();else if(v==="question")rQuestion();
 else if(v==="exam")rExamHome();else if(v==="examq")rExamQ();else if(v==="recap")rRecap();
@@ -228,25 +349,25 @@ function rHome(){
 var done=0,ok=0;for(var id in DB.prog){done+=DB.prog[id].seen;ok+=DB.prog[id].ok}
 var resume=examLoad();
 screen_.innerHTML=notice()+
-'<div class="card"><h2>Entrainement aux tests psychotechniques</h2>'+
-'<p class="mut">Transport public (type SETRAM). Chaque question vous apprend une methode rapide et reutilisable.</p>'+
-'<p class="mut" style="margin-top:6px">Questions disponibles : <b>'+QUESTIONS.length+'</b> dans '+CATS.length+' categories. Questions deja travaillees : '+done+' (dont '+ok+' reussies).</p></div>'+
+'<div class="card"><h2>Entraînement aux tests psychotechniques</h2>'+
+'<p class="mut">Transport public (type SETRAM). Chaque question vous apprend une méthode rapide et réutilisable.</p>'+
+'<p class="mut" style="margin-top:6px">Questions disponibles : <b>'+QUESTIONS.length+'</b> dans '+CATS.length+' catégories. Questions déjà travaillées : '+done+' (dont '+ok+' réussies).</p></div>'+
 '<div class="card"><button class="btn" data-act="go" data-v="learn">Mode Apprentissage</button>'+
 (resume?'<button class="btn warn" data-act="resumeExam">Reprendre l\'examen en cours ('+fmt(resume.remainingMs/1000)+' restantes)</button>':'<button class="btn" data-act="go" data-v="exam">Mode Examen</button>')+
-'<button class="btn sec" data-act="go" data-v="fiches">Fiches de methode</button>'+
+'<button class="btn sec" data-act="go" data-v="fiches">Fiches de méthode</button>'+
 '<button class="btn sec" data-act="go" data-v="dash">Tableau de bord</button></div>'+
-'<div class="card"><h3>Comment ca marche</h3><p class="mut">En apprentissage, la correction arrive tout de suite avec la methode rapide. En examen, 30 minutes, correction seulement a la fin.</p></div>';
+'<div class="card"><h3>Comment ça marche</h3><p class="mut">En apprentissage, la correction arrive tout de suite avec la méthode rapide. En examen, 30 minutes, correction seulement à la fin.</p></div>';
 }
 
 /* ---------- APPRENTISSAGE ---------- */
 function rLearnSetup(){
-var opts='<option value="all">Parcours complet (toutes categories)</option>';
+var opts='<option value="all">Parcours complet (toutes catégories)</option>';
 for(var i=0;i<CATS.length;i++){var n=QUESTIONS.filter(function(q){return q.categorie===i}).length;if(n>0)opts+='<option value="'+i+'">'+esc(catName(i))+' ('+n+')</option>'}
 screen_.innerHTML=notice()+'<div class="card"><h2>Mode Apprentissage</h2>'+
-'<label class="mut">Categorie</label><select id="selCat">'+opts+'</select>'+
-'<label class="mut" style="display:block;margin-top:10px">Niveau</label><select id="selLvl"><option value="all">Tous niveaux</option><option value="1">Niveau 1 - bases</option><option value="2">Niveau 2 - intermediaire</option><option value="3">Niveau 3 - difficile</option></select>'+
+'<label class="mut">Catégorie</label><select id="selCat">'+opts+'</select>'+
+'<label class="mut" style="display:block;margin-top:10px">Niveau</label><select id="selLvl"><option value="all">Tous niveaux</option><option value="1">Niveau 1 - bases</option><option value="2">Niveau 2 - intermédiaire</option><option value="3">Niveau 3 - difficile</option></select>'+
 '<button class="btn" data-act="startLearn">Commencer</button>'+
-'<button class="btn sec" data-act="redoWrong">Refaire mes questions ratees</button></div>';
+'<button class="btn sec" data-act="redoWrong">Refaire mes questions ratées</button></div>';
 }
 function learnPool(){
 var c=S.learn.cat,l=S.learn.lvl;
@@ -265,7 +386,7 @@ if(!q){rLearnEnd();return}
 if(!L.order){L.order=shuffleChoices(q);L.start=Date.now();L.answered=false}
 stopTick();
 var labels=["A","B","C","D"],h=notice()+'<div class="card">';
-h+='<div class="meta"><span class="tag">'+esc(catName(q.categorie))+'</span><span class="tag">Niveau '+q.niveau+'</span><span class="tag">Question '+(L.idx+1)+' / '+L.queue.length+'</span><span class="timer" id="qtimer">0:00</span><span class="tag">conseille : '+q.temps+' s</span></div>';
+h+='<div class="meta"><span class="tag">'+esc(catName(q.categorie))+'</span><span class="tag">Niveau '+q.niveau+'</span><span class="tag">Question '+(L.idx+1)+' / '+L.queue.length+'</span><span class="timer" id="qtimer">0:00</span><span class="tag">conseillé : '+q.temps+' s</span></div>';
 h+='<div class="bar"><i style="width:'+Math.round(100*L.idx/L.queue.length)+'%"></i></div>';
 h+='<div class="enonce">'+esc(q.enonce)+'</div><div class="choices">';
 for(var p=0;p<4;p++){var orig=L.order.order[p];
@@ -279,13 +400,13 @@ if(!L.answered){S.tick=setInterval(function(){var t=document.getElementById("qti
 function feedbackHTML(q,pickPos){
 var good=pickPos===S.learn.order.correctPos;
 var labels=["A","B","C","D"];
-var h='<div class="fb '+(good?"good":"bad")+'"><b>'+(good?"Bonne reponse !":"Mauvaise reponse.")+'</b>';
-h+='<div style="margin-top:6px">La bonne reponse etait : <b>'+labels[S.learn.order.correctPos]+'. '+esc(q.choix[q.bonne])+'</b></div>';
-if(!good&&q.faux){var origChosen=S.learn.order.order[pickPos];var why=q.faux[origChosen];if(why)h+='<div class="kbox"><b>Pourquoi votre reponse est fausse :</b> '+esc(why)+'</div>'}
-h+='<h3>Explication pas a pas</h3><ol>';
+var h='<div class="fb '+(good?"good":"bad")+'"><b>'+(good?"Bonne réponse !":"Mauvaise réponse.")+'</b>';
+h+='<div style="margin-top:6px">La bonne réponse était : <b>'+labels[S.learn.order.correctPos]+'. '+esc(q.choix[q.bonne])+'</b></div>';
+if(!good&&q.faux){var origChosen=S.learn.order.order[pickPos];var why=q.faux[origChosen];if(why)h+='<div class="kbox"><b>Pourquoi votre réponse est fausse :</b> '+esc(why)+'</div>'}
+h+='<h3>Explication pas à pas</h3><ol>';
 for(var i=0;i<q.explication.length;i++)h+='<li>'+esc(q.explication[i])+'</li>';
-h+='</ol><div class="kbox"><b>Methode rapide :</b> '+esc(q.methode)+'</div>'+
-'<div class="kbox"><b>Piege frequent :</b> '+esc(q.piege)+'</div>'+
+h+='</ol><div class="kbox"><b>Méthode rapide :</b> '+esc(q.methode)+'</div>'+
+'<div class="kbox"><b>Piège fréquent :</b> '+esc(q.piege)+'</div>'+
 '<div class="kbox"><b>A retenir :</b> '+esc(q.regle)+'</div></div>';
 h+='<div class="row"><button class="btn" data-act="nextQ">Question suivante</button>'+
 '<button class="btn sec" data-act="toggleFb">Revoir l\'explication</button></div>';
@@ -308,11 +429,11 @@ window.scrollTo(0,document.body.scrollHeight);
 }
 function rLearnEnd(){
 var L=S.learn,total=L.queue.length,wr=L.wrong.length;
-screen_.innerHTML=notice()+'<div class="card center"><h2>Serie terminee</h2>'+
+screen_.innerHTML=notice()+'<div class="card center"><h2>Série terminée</h2>'+
 '<div class="big">'+(total-wr)+' / '+total+'</div>'+
-'<p class="mut">'+wr+' question(s) a revoir</p>'+
-(wr?'<button class="btn" data-act="redoSessionWrong">Refaire les '+wr+' question(s) ratee(s)</button>':'')+
-'<button class="btn sec" data-act="go" data-v="learn">Nouvelle serie</button>'+
+'<p class="mut">'+wr+' question(s) à revoir</p>'+
+(wr?'<button class="btn" data-act="redoSessionWrong">Refaire les '+wr+' question(s) ratée(s)</button>':'')+
+'<button class="btn sec" data-act="go" data-v="learn">Nouvelle série</button>'+
 '<button class="btn sec" data-act="go" data-v="home">Accueil</button></div>';
 S.view="learnEnd";
 }
@@ -322,7 +443,7 @@ var EXAM_MIN=30;
 function rExamHome(){
 var resume=examLoad();
 screen_.innerHTML=notice()+'<div class="card"><h2>Mode Examen</h2>'+
-'<p class="mut">30 minutes, '+Math.min(30,QUESTIONS.length)+' questions (tirage aleatoire proportionnel aux categories). Aucune correction pendant l\'epreuve. Vous pouvez passer une question et y revenir. L\'examen est sauvegarde automatiquement : en cas de rechargement, il reprend avec le temps restant.</p>'+
+'<p class="mut">30 minutes, '+Math.min(30,QUESTIONS.length)+' questions (tirage aléatoire proportionnel aux catégories). Aucune correction pendant l\'épreuve. Vous pouvez passer une question et y revenir. L\'examen est sauvegarde automatiquement : en cas de rechargement, il reprend avec le temps restant.</p>'+
 (resume?'<button class="btn warn" data-act="resumeExam">Reprendre l\'examen en cours</button>':'')+
 '<button class="btn" data-act="startExam">'+(resume?'Abandonner et recommencer':'Commencer l\'examen')+'</button></div>';
 }
@@ -370,29 +491,29 @@ DB.exams.push(res);saveDB();examSave(null);
 S.results={res:res,full:errors};S.exam=null;S.view="results";render();
 }
 function rRecap(){
-var e=S.exam,h=notice()+'<div class="card"><h2>Vue d\'ensemble</h2><p class="mut">Vert = repondu. Touchez un numero pour y aller.</p><div class="grid">';
+var e=S.exam,h=notice()+'<div class="card"><h2>Vue d\'ensemble</h2><p class="mut">Vert = répondu. Touchez un numéro pour y aller.</p><div class="grid">';
 for(var i=0;i<e.ids.length;i++){var st=e.answers[e.ids[i]]!=null?"done":"";
 h+='<button class="'+st+(i===e.idx?" cur":"")+'" data-act="jumpQ" data-i="'+i+'">'+(i+1)+'</button>'}
-h+='</div><div class="row"><button class="btn sec" data-act="backQ">Retour a la question</button>'+
+h+='</div><div class="row"><button class="btn sec" data-act="backQ">Retour à la question</button>'+
 '<button class="btn warn" data-act="endExam">Terminer l\'examen</button></div></div>';
 screen_.innerHTML=h;
 }
 function rResults(){
 var r=S.results.res;
 var pct=Math.round(100*r.ok/r.n);
-var h=notice()+'<div class="card center"><h2>'+(r.auto?"Temps ecoule - ":"")+'Resultats</h2>'+
+var h=notice()+'<div class="card center"><h2>'+(r.auto?"Temps écoulé - ":"")+'Résultats</h2>'+
 '<div class="big">'+r.ok+' / '+r.n+'</div><p>'+pct+' %</p>'+
-'<p class="mut">Temps utilise : '+fmt(r.used)+' - Reussies : '+r.ok+' - Ratees : '+r.ko+' - Non repondues : '+r.skip+'</p></div>';
-h+='<div class="card"><h3>Par categorie</h3><table><tr><th>Categorie</th><th>Reussies</th><th>Total</th></tr>';
+'<p class="mut">Temps utilisé : '+fmt(r.used)+' - Réussies : '+r.ok+' - Ratées : '+r.ko+' - Non répondues : '+r.skip+'</p></div>';
+h+='<div class="card"><h3>Par catégorie</h3><table><tr><th>Catégorie</th><th>Réussies</th><th>Total</th></tr>';
 for(var c in r.perCat)h+='<tr><td>'+esc(catName(+c))+'</td><td>'+r.perCat[c].ok+'</td><td>'+r.perCat[c].tot+'</td></tr>';
 h+='</table></div>';
-if(S.results.full.length){h+='<div class="card"><h3>Erreurs et questions non repondues</h3>';
+if(S.results.full.length){h+='<div class="card"><h3>Erreurs et questions non répondues</h3>';
 S.results.full.forEach(function(x){var q=x.q;
 h+='<div class="fb bad" style="margin-bottom:12px"><b>['+esc(catName(q.categorie))+']</b> '+esc(q.enonce)+
-'<div style="margin-top:6px">Bonne reponse : <b>'+esc(q.choix[q.bonne])+'</b></div>'+
-(x.pick>=0&&q.faux?'<div class="kbox"><b>Votre erreur :</b> '+esc(q.faux[S.results.res.orders[q.id].order[x.pick]])+'</div>':'<div class="kbox"><b>Non repondue.</b></div>')+
+'<div style="margin-top:6px">Bonne réponse : <b>'+esc(q.choix[q.bonne])+'</b></div>'+
+(x.pick>=0&&q.faux?'<div class="kbox"><b>Votre erreur :</b> '+esc(q.faux[S.results.res.orders[q.id].order[x.pick]])+'</div>':'<div class="kbox"><b>Non répondue.</b></div>')+
 '<h3>Explication</h3><ol>'+q.explication.map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ol>'+
-'<div class="kbox"><b>Methode :</b> '+esc(q.methode)+'</div><div class="kbox"><b>Piege :</b> '+esc(q.piege)+'</div><div class="kbox"><b>A retenir :</b> '+esc(q.regle)+'</div></div>'});
+'<div class="kbox"><b>Méthode :</b> '+esc(q.methode)+'</div><div class="kbox"><b>Piège :</b> '+esc(q.piege)+'</div><div class="kbox"><b>A retenir :</b> '+esc(q.regle)+'</div></div>'});
 h+='</div>'}
 h+='<div class="card"><button class="btn" data-act="go" data-v="home">Accueil</button><button class="btn sec" data-act="go" data-v="exam">Refaire un examen</button></div>';
 screen_.innerHTML=h;
@@ -401,15 +522,15 @@ screen_.innerHTML=h;
 <script>
 /* ---------- FICHES DE METHODE ---------- */
 var FICHES=[
-["Suites numeriques",["1) Cherchez d'abord l'ecart entre deux termes voisins.","2) Si l'ecart change, testez multiplication ou division.","3) Regardez si deux regles alternent (une sur deux positions).","4) Les ecarts peuvent augmenter regulierement (+1 de plus a chaque pas).","5) Pensez aux carres, cubes et doubles (1, 4, 9, 16...)."]],
-["Suites alphabetiques",["1) Convertissez les lettres en positions (A=1 ... Z=26).","2) Cherchez l'ecart comme pour les nombres.","3) Attention aux alternances de deux regles.","4) Surveillez les lettres sautees et le retour au debut apres Z."]],
-["Intrus et classements",["1) Cherchez la propriete commune aux autres elements.","2) Testez plusieurs categories : parite, multiples, alphabet, sens, forme.","3) Verifiez que TOUS les autres respectent la propriete avant de valider."]],
-["Deduction logique",["1) Separez les informations une par une.","2) Reperez les mots tous / certains / aucun / toujours / jamais.","3) N'inventez rien : ne retenez que ce qui est necessairement vrai.","4) Pour les ordres et classements, faites un tableau ou un schema."]],
-["Comparaison de symboles et chiffres",["1) Lisez les deux series dans le meme ordre.","2) Reperez la premiere difference, caractere par caractere.","3) Attention aux chiffres proches (6/9, 3/8) et aux inversions."]],
-["Concentration et rapidite",["1) Lisez la consigne en entier avant de commencer.","2) Identifiez le critere exact (quel chiffre, quel groupe).","3) Ne comptez jamais deux fois le meme element.","4) Verifiez rapidement avant de valider."]]
+["Suites numériques",["1) Cherchez d'abord l'écart entre deux termes voisins.","2) Si l'écart change, testez multiplication ou division.","3) Regardez si deux règles alternent (une sur deux positions).","4) Les écarts peuvent augmenter régulièrement (+1 de plus à chaque pas).","5) Pensez aux carrés, cubes et doubles (1, 4, 9, 16...)."]],
+["Suites alphabétiques",["1) Convertissez les lettres en positions (A=1 ... Z=26).","2) Cherchez l'écart comme pour les nombres.","3) Attention aux alternances de deux règles.","4) Surveillez les lettres sautées et le retour au début après Z."]],
+["Intrus et classements",["1) Cherchez la propriété commune aux autres éléments.","2) Testez plusieurs catégories : parité, multiples, alphabet, sens, forme.","3) Vérifiez que TOUS les autres respectent la propriété avant de valider."]],
+["Déduction logique",["1) Séparez les informations une par une.","2) Repérez les mots tous / certains / aucun / toujours / jamais.","3) N'inventez rien : ne retenez que ce qui est nécessairement vrai.","4) Pour les ordres et classements, faites un tableau ou un schéma."]],
+["Comparaison de symboles et chiffres",["1) Lisez les deux séries dans le même ordre.","2) Repérez la première différence, caractère par caractère.","3) Attention aux chiffres proches (6/9, 3/8) et aux inversions."]],
+["Concentration et rapidite",["1) Lisez la consigne en entier avant de commencer.","2) Identifiez le critère exact (quel chiffre, quel groupe).","3) Ne comptez jamais deux fois le même élément.","4) Vérifiez rapidement avant de valider."]]
 ];
 function rFiches(){
-var h=notice()+'<div class="card"><h2>Fiches de methode</h2><p class="mut">Les reflexes a avoir pour chaque type de question.</p></div>';
+var h=notice()+'<div class="card"><h2>Fiches de méthode</h2><p class="mut">Les réflexes à avoir pour chaque type de question.</p></div>';
 FICHES.forEach(function(f){h+='<div class="card fiche"><h3>'+esc(f[0])+'</h3><ul>'+f[1].map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ul></div>'});
 screen_.innerHTML=h;
 }
@@ -422,15 +543,15 @@ seen+=p.seen;ok+=p.ok;p.times.forEach(function(t){tSum+=t;tN++});
 var c=q.categorie;if(!perCat[c])perCat[c]={seen:0,ok:0};perCat[c].seen+=p.seen;perCat[c].ok+=p.ok;
 if(p.wrong>0)review.push(q)}
 var h=notice()+'<div class="card"><h2>Tableau de bord</h2>'+
-'<div class="row" style="text-align:center"><div style="flex:1"><div class="big">'+ok+'</div><div class="mut">reussies</div></div>'+
-'<div style="flex:1"><div class="big">'+(seen-ok)+'</div><div class="mut">ratees</div></div>'+
+'<div class="row" style="text-align:center"><div style="flex:1"><div class="big">'+ok+'</div><div class="mut">réussies</div></div>'+
+'<div style="flex:1"><div class="big">'+(seen-ok)+'</div><div class="mut">ratées</div></div>'+
 '<div style="flex:1"><div class="big">'+(seen?Math.round(100*ok/seen):0)+'%</div><div class="mut">progression</div></div>'+
 '<div style="flex:1"><div class="big">'+(tN?fmt(tSum/tN):"--")+'</div><div class="mut">temps moyen</div></div></div></div>';
-h+='<div class="card"><h3>Score par categorie</h3><table><tr><th>Categorie</th><th>Reussite</th><th>Statut</th></tr>';
+h+='<div class="card"><h3>Score par catégorie</h3><table><tr><th>Catégorie</th><th>Réussite</th><th>Statut</th></tr>';
 for(var c in perCat){var pc=perCat[c],r=Math.round(100*pc.ok/pc.seen);
-h+='<tr><td>'+esc(catName(+c))+'</td><td>'+r+' % ('+pc.ok+'/'+pc.seen+')</td><td>'+(r>=80?"Maitrisee":r<60?"A ameliorer":"En cours")+'</td></tr>'}
+h+='<tr><td>'+esc(catName(+c))+'</td><td>'+r+' % ('+pc.ok+'/'+pc.seen+')</td><td>'+(r>=80?"Maîtrisée":r<60?"A améliorer":"En cours")+'</td></tr>'}
 h+='</table></div>';
-if(review.length){h+='<div class="card"><h3>Questions a revoir ('+review.length+')</h3><div class="cats">';
+if(review.length){h+='<div class="card"><h3>Questions à revoir ('+review.length+')</h3><div class="cats">';
 review.slice(0,10).forEach(function(q){h+='<button class="btn sec" data-act="redoOne" data-id="'+q.id+'">['+esc(catName(q.categorie))+'] '+esc(q.enonce.split("\n")[0])+'</button>'});
 h+='</div></div>'}
 h+='<div class="card"><h3>Historique des examens</h3>';
@@ -453,7 +574,7 @@ else if(a==="nextQ"){var L=S.learn;L.idx++;L.order=null;L.answered=false;
 if(L.idx>=L.queue.length){stopTick();rLearnEnd()}else{render()}}
 else if(a==="toggleFb"){var f=document.querySelector("#fb .fb");if(f)f.style.display=f.style.display==="none"?"":"none"}
 else if(a==="redoWrong"){var ids=[];for(var id in DB.prog)if(DB.prog[id].wrong>0)ids.push(+id);
-if(!ids.length){alert("Aucune question ratee pour le moment.");return}startLearn("all","all",ids)}
+if(!ids.length){alert("Aucune question ratée pour le moment.");return}startLearn("all","all",ids)}
 else if(a==="redoSessionWrong"){startLearn("all","all",S.learn.wrong.slice())}
 else if(a==="redoOne"){startLearn("all","all",[+el.getAttribute("data-id")])}
 else if(a==="startExam"){var r=examLoad();if(r&&!confirm("Abandonner l'examen en cours et recommencer ?"))return;startExamFresh()}
@@ -465,7 +586,7 @@ else if(a==="examSkip"){var ex2=S.exam;ex2.idx++;persistExam();if(ex2.idx>=ex2.i
 else if(a==="jumpQ"){S.exam.idx=+el.getAttribute("data-i");S.view="examq";render()}
 else if(a==="backQ"){S.view="examq";render()}
 else if(a==="goRecap"){persistExam();S.view="recap";render()}
-else if(a==="endExam"){if(confirm("Terminer l'examen et voir les resultats ?"))finishExam(false)}
+else if(a==="endExam"){if(confirm("Terminer l'examen et voir les résultats ?"))finishExam(false)}
 else if(a==="resetProg"){if(confirm("Effacer toute votre progression et l'historique des examens ?")){DB=blankStore();saveDB();render()}}
 }
 function init(){
