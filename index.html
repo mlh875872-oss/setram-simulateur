@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur Psychotechnique - Transport (type SETRAM)</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--card2:#273549;--txt:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;--ok:#22c55e;--ko:#ef4444;--warn:#f59e0b;--line:#334155}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.55}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px;position:sticky;top:0;z-index:10}
+header h1{font-size:1.05rem;font-weight:700;color:var(--acc)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+nav button{background:transparent;border:1px solid var(--line);color:var(--mut);padding:8px 12px;border-radius:8px;font-size:.85rem;cursor:pointer}
+nav button.on{background:var(--acc);color:#082f49;border-color:var(--acc);font-weight:700}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-size:1.15rem;margin-bottom:10px}
+h3{font-size:1rem;margin:12px 0 6px;color:var(--acc)}
+.mut{color:var(--mut);font-size:.9rem}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:10px;background:var(--acc);color:#082f49;text-align:center}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.warn{background:var(--warn);color:#451a03}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px}.row .btn{margin-top:10px}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.choice{display:flex;align-items:center;gap:12px;background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:14px;font-size:1.05rem;cursor:pointer;text-align:left;color:var(--txt);width:100%}
+.choice .lab{flex:0 0 34px;height:34px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800}
+.choice.ok{border-color:var(--ok);background:#052e16}
+.choice.ok .lab{background:var(--ok);color:#052e16}
+.choice.ko{border-color:var(--ko);background:#450a0a}
+.choice.ko .lab{background:var(--ko);color:#fff}
+.choice:disabled{cursor:default}
+.enonce{font-size:1.15rem;font-weight:600;margin:8px 0 2px;white-space:pre-wrap}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tag{font-size:.75rem;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--mut)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--mut)}
+.timer.over{color:var(--warn)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.fb{border-left:4px solid var(--acc);background:var(--card2);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px}
+.fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--ko)}
+.fb ol{margin:6px 0 6px 20px}.fb li{margin-bottom:4px}
+.kbox{background:#082f49;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+.kbox b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:12px 0}
+.grid button{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-weight:700;cursor:pointer;font-size:.95rem}
+.grid button.done{background:var(--ok);color:#052e16;border-color:var(--ok)}
+.grid button.cur{outline:3px solid var(--acc)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase}
+.big{font-size:2.6rem;font-weight:800;color:var(--acc)}
+.center{text-align:center}
+.fiche ul{margin:6px 0 6px 20px}.fiche li{margin-bottom:6px}
+.cats{display:flex;flex-direction:column;gap:8px}
+select{width:100%;padding:13px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-size:1rem;margin-top:6px}
+.notice{background:#422006;border:1px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:12px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:1.15em;letter-spacing:1px}
+footer{text-align:center;color:var(--mut);font-size:.75rem;padding:16px}
+@media(max-width:480px){.enonce{font-size:1.05rem}.choice{font-size:1rem;padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Simulateur Psychotechnique - Transport public</h1>
+<nav id="nav">
+<button data-go="home" class="on">Accueil</button>
+<button data-go="learn">Apprentissage</button>
+<button data-go="exam">Examen</button>
+<button data-go="fiches">Fiches</button>
+<button data-go="dash">Tableau de bord</button>
+</nav>
+</header>
+<main id="screen"></main>
+<footer>Entrainement psychotechnique - fonctionne hors connexion - aucune donnee envoyee</footer>
+<script>
+/* ================================================================
+   ZONE QUESTIONS - modifiable sans toucher au reste du code.
+   Ajoutez des objets dans le tableau QUESTIONS ci-dessous.
+   Format : { id, categorie, niveau (1-3), temps (secondes), enonce,
+   choix [4], bonne (index 0-3), explication [etapes], methode,
+   piege, regle, faux [pourquoi chaque mauvais choix est faux] }
+   ================================================================ */
+const CATS = [
+"Suites numeriques",
+"Suites alphabetiques",
+"Intrus et classements",
+"Deduction logique",
+"Comparaison de symboles et chiffres",
+"Concentration et rapidite"
+];
+const QUESTIONS = [
+{id:1,categorie:0,niveau:1,temps:30,enonce:"Completez la suite : 4 - 9 - 14 - 19 - ?",choix:["24","23","25","29"],bonne:0,
+explication:["Calculez l'ecart entre deux nombres voisins : 9 - 4 = 5.","Verifiez : 14 - 9 = 5 et 19 - 14 = 5. L'ecart est constant : +5.","Ajoutez 5 au dernier : 19 + 5 = 24."],
+methode:"Toujours commencer par soustraire deux termes voisins pour trouver l'ecart.",
+piege:"Se presser et repondre 23 en comptant +4 de tete.",
+regle:"Ecart constant = additionner toujours le meme nombre.",
+faux:["","23 = +4 : mauvais ecart, verifiez 9 - 4 = 5.","25 = +6 : l'ecart est 5, pas 6.","29 = +10 : on ajoute 5 une seule fois."]},
+{id:2,categorie:0,niveau:2,temps:45,enonce:"Completez la suite : 3 - 5 - 9 - 17 - ?",choix:["33","31","34","25"],bonne:0,
+explication:["Ecarts : 5-3=2, 9-5=4, 17-9=8.","Les ecarts doublent : 2, 4, 8, donc le suivant est 16.","17 + 16 = 33."],
+methode:"Si l'ecart n'est pas constant, regardez comment l'ecart lui-meme change (ici il double).",
+piege:"Repondre 25 en prolongeant +8 : l'ecart change a chaque etape.",
+regle:"Quand les ecarts doublent, doublez le dernier ecart avant d'ajouter.",
+faux:["","31 = +14 : l'ecart double, il ne monte pas de 6.","34 = 17 x 2 : on ajoute l'ecart, on ne multiplie pas le terme.","25 = +8 : le nouvel ecart est 16, pas 8."]},
+{id:3,categorie:1,niveau:1,temps:30,enonce:"Completez la suite : C - F - I - L - ?",choix:["O","M","N","P"],bonne:0,
+explication:["Remplacez par les positions : C=3, F=6, I=9, L=12.","On avance de 3 en 3 dans l'alphabet.","12 + 3 = 15, et la 15e lettre est O."],
+methode:"Ecrire A=1...Z=26 au brouillon, puis convertir les lettres en nombres.",
+piege:"Compter les lettres intermediaires au lieu des positions et tomber sur N.",
+regle:"Convertissez les lettres en positions, puis cherchez l'ecart.",
+faux:["","M = +1 : l'ecart est de 3 positions.","N = +2 : l'ecart est de 3 positions.","P = +4 : l'ecart est de 3 positions."]},
+{id:4,categorie:1,niveau:2,temps:60,enonce:"Completez la suite : A - C - F - J - ?",choix:["O","N","P","M"],bonne:0,
+explication:["Positions : A=1, C=3, F=6, J=10.","Ecarts : +2, +3, +4. Ils augmentent de 1 a chaque fois.","Ecart suivant : +5, donc 10 + 5 = 15 = O."],
+methode:"Quand l'ecart change, ecrivez la liste des ecarts : souvent +1 de plus a chaque pas.",
+piege:"Additionner toujours le meme ecart (+4) et repondre N.",
+regle:"Ecart qui grandit de 1 : ajoutez le dernier ecart + 1.",
+faux:["","N = +4 : l'ecart grandit, il devient +5.","P = +6 : l'ecart passe de +4 a +5, pas a +6.","M = +3 : l'ecart augmente, il ne diminue pas."]},
+{id:5,categorie:2,niveau:1,temps:40,enonce:"Trouvez l'intrus : 12 - 18 - 27 - 36",choix:["27","12","18","36"],bonne:0,
+explication:["Cherchez une propriete commune : 12, 18 et 36 sont pairs.","27 est le seul nombre impair.","Verification : 12, 18 et 36 sont aussi divisibles par 6 ; 27 ne l'est pas. 27 est bien l'intrus."],
+methode:"Testez les proprietes simples d'abord : pair/impair, puis les multiples.",
+piege:"Choisir un nombre au hasard sans verifier que les trois autres partagent la propriete.",
+regle:"L'intrus est le seul a ne pas avoir la propriete des trois autres.",
+faux:["","12 est pair et divisible par 6, comme 18 et 36.","18 est pair et divisible par 6, comme 12 et 36.","36 est pair et divisible par 6, comme 12 et 18."]},
+{id:6,categorie:2,niveau:2,temps:60,enonce:"On range du plus petit au plus grand : 1/3 - 3/8 - 0,39 - 2/5. Quel nombre arrive en 3e position ?",choix:["0,39","2/5","3/8","1/3"],bonne:0,
+explication:["Convertissez tout en decimales : 1/3 = 0,333... ; 3/8 = 0,375 ; 0,39 ; 2/5 = 0,4.","Ordre croissant : 0,333 < 0,375 < 0,39 < 0,4.","La 3e position est 0,39."],
+methode:"Convertir les fractions en decimales (diviser le haut par le bas) puis comparer normalement.",
+piege:"Comparer les fractions sans les convertir et se tromper d'ordre.",
+regle:"Fractions et decimales melangees : tout convertir avant de classer.",
+faux:["","2/5 = 0,4 : c'est le plus grand, il arrive 4e.","3/8 = 0,375 : il arrive 2e.","1/3 = 0,333... : c'est le plus petit, il arrive 1er."]},
+{id:7,categorie:3,niveau:1,temps:40,enonce:"Tous les conducteurs de la ligne 3 portent un gilet. Karim conduit la ligne 3. Que peut-on affirmer ?",choix:["Karim porte un gilet","Karim ne porte pas de gilet","On ne peut rien affirmer","Karim conduit aussi la ligne 5"],bonne:0,
+explication:["Regle donnee : ligne 3 => gilet, pour TOUS les conducteurs.","Karim est conducteur de la ligne 3, donc la regle s'applique a lui.","Conclusion certaine : Karim porte un gilet."],
+methode:"Appliquer la regle a la personne nommee, sans ajouter d'idee exterieure.",
+piege:"Repondre \"on ne peut rien affirmer\" par mefiance alors que la regle couvre tous les conducteurs.",
+regle:"Tous + il en fait partie = la regle s'applique a lui, c'est certain.",
+faux:["","Faux : la regle impose le gilet a tous les conducteurs de la ligne 3.","Si : la regle concerne tous les conducteurs, donc Karim aussi.","Rien dans l'enonce ne parle de la ligne 5 : c'est une invention."]},
+{id:8,categorie:3,niveau:2,temps:60,enonce:"Au depot : le bus A part avant le bus B. Le bus C part apres le bus B. Le bus D part avant le bus A. Quel bus part en premier ?",choix:["Le bus D","Le bus A","Le bus B","Le bus C"],bonne:0,
+explication:["Ecrivez l'ordre connu : A avant B, C apres B, D avant A.","Chaine complete : D - A - B - C.","Le premier est donc le bus D."],
+methode:"Dessiner une ligne et placer les bus les uns par rapport aux autres, un a un.",
+piege:"Repondre A parce qu'il est cite en premier dans l'enonce.",
+regle:"Pour les ordres : faites un schema, ne resolvez jamais de tete.",
+faux:["","A part apres D, il n'est pas premier.","B part apres A (et donc apres D).","C part apres B : c'est le dernier."]},
+{id:9,categorie:4,niveau:1,temps:25,enonce:"Ces deux codes sont-ils strictement identiques ?\nGHT4821   |   GHT4821",choix:["Oui, identiques","Non, un chiffre change","Non, deux lettres sont inversees","Non, un caractere est en plus"],bonne:0,
+explication:["Comparez caractere par caractere, de gauche a droite : G=G, H=H, T=T, 4=4, 8=8, 2=2, 1=1.","Aucune difference : les codes sont identiques."],
+methode:"Lire les deux codes dans le meme sens, doigt ou curseur sous chaque caractere.",
+piege:"Repondre \"different\" trop vite par habitude des pieges.",
+regle:"Comparer dans le meme ordre, caractere par caractere.",
+faux:["","Aucun chiffre ne change : 4821 = 4821.","Les lettres GHT sont dans le meme ordre.","Les deux codes ont 7 caracteres."]},
+{id:10,categorie:4,niveau:2,temps:35,enonce:"Modele : MZ4735. Une seule de ces copies est differente du modele. Laquelle ?",choix:["MZ4735","MZ4375","MZ4735","MZ4735"],bonne:1,
+explication:["Comparez chaque copie au modele, chiffre par chiffre : MZ4-7-3-5.","Dans MZ4375, le 7 et le 3 sont inverses (43 75 au lieu de 47 35).","Les trois autres copies sont exactes."],
+methode:"Decouper le code en blocs (lettres puis chiffres) et comparer bloc par bloc.",
+piege:"Les inversions de chiffres proches (7 et 3) passent inapercues en lecture rapide.",
+regle:"Mefiez-vous des deux chiffres du milieu : c'est la que se cachent les inversions.",
+faux:["Cette copie est exactement le modele.","","Cette copie est exactement le modele.","Cette copie est exactement le modele."]},
+{id:11,categorie:5,niveau:1,temps:25,enonce:"Combien de fois le chiffre 7 apparait-il dans cette serie ?\n7 2 7 5 7 9 1 7 7 3",choix:["5","4","6","7"],bonne:0,
+explication:["Parcourez la serie en marquant chaque 7 : positions 1, 3, 5, 8 et 9.","Total : 5 fois."],
+methode:"Pointer chaque nombre et compter a voix haute ou sur les doigts, un seul passage.",
+piege:"Compter deux fois les deux 7 qui se suivent a la fin.",
+regle:"Un seul passage, en marquant chaque occurrence.",
+faux:["","4 : il manque un 7, probablement parmi les deux qui se suivent.","6 : un chiffre a ete compte deux fois.","7 : confusion avec le chiffre cherche ; il y a 10 nombres dont 5 sept."]},
+{id:12,categorie:5,niveau:2,temps:30,enonce:"Combien de fois le groupe AB apparait-il dans cette serie ?\nA B A C A B A D A B",choix:["3","2","4","5"],bonne:0,
+explication:["Lisez par paires glissantes : AB, BA, AC, CA, AB, BA, AD, DA, AB.","Le groupe AB apparait aux positions 1-2, 5-6 et 9-10.","Total : 3 fois."],
+methode:"Avancer lettre par lettre et ne regarder que la lettre suivante : A suivi de B compte, A suivi d'autre chose ne compte pas.",
+piege:"Compter les A (il y en a 5) au lieu des groupes AB.",
+regle:"Identifier le critere exact (le groupe AB), pas les lettres isolees.",
+faux:["","2 : un groupe AB a ete oublie, verifiez la fin de la serie.","4 : un groupe qui n'est pas AB a ete compte (BA n'est pas AB).","5 : c'est le nombre de A, pas le nombre de groupes AB."]}
+];
+</script>
+<script>
+/* ================= CODE DE L'APPLICATION (ne pas modifier) ================= */
+var LS_KEY="setram_v1";
+var storeOK=true;
+function lsLoad(){try{var s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){storeOK=false;return null}}
+function lsSave(o){try{localStorage.setItem(LS_KEY,JSON.stringify(o))}catch(e){storeOK=false}}
+function blankStore(){return{prog:{},exams:[]}}
+var DB=lsLoad()||blankStore();
+if(!DB.prog)DB.prog={};if(!DB.exams)DB.exams=[];
+function saveDB(){lsSave(DB)}
+var EXAM_LS="setram_exam_v1";
+function examLoad(){try{var s=localStorage.getItem(EXAM_LS);return s?JSON.parse(s):null}catch(e){storeOK=false;return null}}
+function examSave(o){try{if(o)localStorage.setItem(EXAM_LS,JSON.stringify(o));else localStorage.removeItem(EXAM_LS)}catch(e){storeOK=false}}
+
+function shuffle(a){var x=a.slice(),i,j;for(i=x.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
+function shuffleChoices(q){var ord=shuffle([0,1,2,3]);return{order:ord,correctPos:ord.indexOf(q.bonne)}}
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function qById(id){for(var i=0;i<QUESTIONS.length;i++)if(QUESTIONS[i].id===id)return QUESTIONS[i];return null}
+function catName(i){return CATS[i]||("Categorie "+i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* Tirage d'examen : proportionnel aux categories, equilibre en niveaux */
+function buildExamSet(qs,target){
+var n=Math.min(target,qs.length);
+var byCat={},cats=[],i;
+for(i=0;i<qs.length;i++){var c=qs[i].categorie;if(!byCat[c]){byCat[c]=[];cats.push(c)}byCat[c].push(qs[i])}
+var alloc={},rem=[],total=qs.length,sum=0;
+cats.forEach(function(c){var exact=n*byCat[c].length/total;var base=Math.floor(exact);alloc[c]=base;rem.push({c:c,frac:exact-base});sum+=base});
+rem.sort(function(a,b){return b.frac-a.frac});
+var k=0;while(sum<n&&k<rem.length){alloc[rem[k%rem.length].c]++;sum++;k++}
+var picked=[];
+cats.forEach(function(c){
+var pool=byCat[c].slice(),want=alloc[c];
+pool.sort(function(a,b){return a.niveau-b.niveau});
+var n1=pool.filter(function(q){return q.niveau===1}).length,n2=pool.filter(function(q){return q.niveau===2}).length,n3=pool.filter(function(q){return q.niveau===3}).length;
+var w1=Math.round(want*n1/pool.length),w3=Math.round(want*n3/pool.length),w2=want-w1-w3;
+var take=[];
+[ [1,w1],[2,w2],[3,w3] ].forEach(function(t){
+var lvl=pool.filter(function(q){return q.niveau===t[0]});lvl=shuffle(lvl);
+take=take.concat(lvl.slice(0,Math.min(t[1],lvl.length)));
+});
+if(take.length<want){var rest=pool.filter(function(q){return take.indexOf(q)<0});rest=shuffle(rest);take=take.concat(rest.slice(0,want-take.length))}
+picked=picked.concat(take);
+});
+return shuffle(picked);
+}
+
+var S={view:"home",learn:null,exam:null,tick:null};
+function stopTick(){if(S.tick){clearInterval(S.tick);S.tick=null}}
+var screen_,nav_;
+function go(v){stopTick();S.view=v;render()}
+function setNav(){var b=nav_.querySelectorAll("button");for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-go")===S.view||(S.view==="question"&&b[i].getAttribute("data-go")==="learn")||(S.view==="recap"&&b[i].getAttribute("data-go")==="exam")||(S.view==="results"&&b[i].getAttribute("data-go")==="exam"))?"on":""}
+function notice(){return storeOK?"":'<div class="notice">Sauvegarde indisponible sur cet appareil : l\'application fonctionne, mais votre progression ne sera pas conservee.</div>'}
+function render(){setNav();var v=S.view;
+if(v==="home")rHome();else if(v==="learn")rLearnSetup();else if(v==="question")rQuestion();
+else if(v==="exam")rExamHome();else if(v==="examq")rExamQ();else if(v==="recap")rRecap();
+else if(v==="results")rResults();else if(v==="fiches")rFiches();else if(v==="dash")rDash();}
+
+function rHome(){
+var done=0,ok=0;for(var id in DB.prog){done+=DB.prog[id].seen;ok+=DB.prog[id].ok}
+var resume=examLoad();
+screen_.innerHTML=notice()+
+'<div class="card"><h2>Entrainement aux tests psychotechniques</h2>'+
+'<p class="mut">Transport public (type SETRAM). Chaque question vous apprend une methode rapide et reutilisable.</p>'+
+'<p class="mut" style="margin-top:6px">Questions disponibles : <b>'+QUESTIONS.length+'</b> dans '+CATS.length+' categories. Questions deja travaillees : '+done+' (dont '+ok+' reussies).</p></div>'+
+'<div class="card"><button class="btn" data-act="go" data-v="learn">Mode Apprentissage</button>'+
+(resume?'<button class="btn warn" data-act="resumeExam">Reprendre l\'examen en cours ('+fmt(resume.remainingMs/1000)+' restantes)</button>':'<button class="btn" data-act="go" data-v="exam">Mode Examen</button>')+
+'<button class="btn sec" data-act="go" data-v="fiches">Fiches de methode</button>'+
+'<button class="btn sec" data-act="go" data-v="dash">Tableau de bord</button></div>'+
+'<div class="card"><h3>Comment ca marche</h3><p class="mut">En apprentissage, la correction arrive tout de suite avec la methode rapide. En examen, 30 minutes, correction seulement a la fin.</p></div>';
+}
+
+/* ---------- APPRENTISSAGE ---------- */
+function rLearnSetup(){
+var opts='<option value="all">Parcours complet (toutes categories)</option>';
+for(var i=0;i<CATS.length;i++){var n=QUESTIONS.filter(function(q){return q.categorie===i}).length;if(n>0)opts+='<option value="'+i+'">'+esc(catName(i))+' ('+n+')</option>'}
+screen_.innerHTML=notice()+'<div class="card"><h2>Mode Apprentissage</h2>'+
+'<label class="mut">Categorie</label><select id="selCat">'+opts+'</select>'+
+'<label class="mut" style="display:block;margin-top:10px">Niveau</label><select id="selLvl"><option value="all">Tous niveaux</option><option value="1">Niveau 1 - bases</option><option value="2">Niveau 2 - intermediaire</option><option value="3">Niveau 3 - difficile</option></select>'+
+'<button class="btn" data-act="startLearn">Commencer</button>'+
+'<button class="btn sec" data-act="redoWrong">Refaire mes questions ratees</button></div>';
+}
+function learnPool(){
+var c=S.learn.cat,l=S.learn.lvl;
+return QUESTIONS.filter(function(q){return(c==="all"||q.categorie===c)&&(l==="all"||q.niveau===l)});
+}
+function startLearn(cat,lvl,ids){
+S.learn={cat:cat,lvl:lvl,ids:ids||null,idx:0,order:null,answered:false,start:0,wrong:[],done:0};
+var pool=ids?ids.map(qById).filter(Boolean):learnPool();
+if(!pool.length){alert("Aucune question pour ce choix.");return}
+S.learn.queue=shuffle(pool);
+S.view="question";render();
+}
+function rQuestion(){
+var L=S.learn,q=L.queue[L.idx];
+if(!q){rLearnEnd();return}
+if(!L.order){L.order=shuffleChoices(q);L.start=Date.now();L.answered=false}
+stopTick();
+var labels=["A","B","C","D"],h=notice()+'<div class="card">';
+h+='<div class="meta"><span class="tag">'+esc(catName(q.categorie))+'</span><span class="tag">Niveau '+q.niveau+'</span><span class="tag">Question '+(L.idx+1)+' / '+L.queue.length+'</span><span class="timer" id="qtimer">0:00</span><span class="tag">conseille : '+q.temps+' s</span></div>';
+h+='<div class="bar"><i style="width:'+Math.round(100*L.idx/L.queue.length)+'%"></i></div>';
+h+='<div class="enonce">'+esc(q.enonce)+'</div><div class="choices">';
+for(var p=0;p<4;p++){var orig=L.order.order[p];
+h+='<button class="choice" data-act="answer" data-p="'+p+'" id="ch'+p+'"><span class="lab">'+labels[p]+'</span><span>'+esc(q.choix[orig])+'</span></button>'}
+h+='</div><div id="fb"></div>';
+if(L.answered){h+=feedbackHTML(q,L.lastPick)}
+h+='</div>';
+screen_.innerHTML=h;
+if(!L.answered){S.tick=setInterval(function(){var t=document.getElementById("qtimer");if(!t){stopTick();return}var el=(Date.now()-L.start)/1000;t.textContent=fmt(el);t.className="timer"+(el>q.temps?" over":"")},500)}
+}
+function feedbackHTML(q,pickPos){
+var good=pickPos===S.learn.order.correctPos;
+var labels=["A","B","C","D"];
+var h='<div class="fb '+(good?"good":"bad")+'"><b>'+(good?"Bonne reponse !":"Mauvaise reponse.")+'</b>';
+h+='<div style="margin-top:6px">La bonne reponse etait : <b>'+labels[S.learn.order.correctPos]+'. '+esc(q.choix[q.bonne])+'</b></div>';
+if(!good&&q.faux){var origChosen=S.learn.order.order[pickPos];var why=q.faux[origChosen];if(why)h+='<div class="kbox"><b>Pourquoi votre reponse est fausse :</b> '+esc(why)+'</div>'}
+h+='<h3>Explication pas a pas</h3><ol>';
+for(var i=0;i<q.explication.length;i++)h+='<li>'+esc(q.explication[i])+'</li>';
+h+='</ol><div class="kbox"><b>Methode rapide :</b> '+esc(q.methode)+'</div>'+
+'<div class="kbox"><b>Piege frequent :</b> '+esc(q.piege)+'</div>'+
+'<div class="kbox"><b>A retenir :</b> '+esc(q.regle)+'</div></div>';
+h+='<div class="row"><button class="btn" data-act="nextQ">Question suivante</button>'+
+'<button class="btn sec" data-act="toggleFb">Revoir l\'explication</button></div>';
+return h;
+}
+</script>
+<script>
+function doAnswer(p){
+var L=S.learn;if(!L||L.answered)return;
+L.answered=true;L.lastPick=p;stopTick();
+var q=L.queue[L.idx],good=p===L.order.correctPos,el=Math.round((Date.now()-L.start)/1000);
+var pr=DB.prog[q.id]||{seen:0,ok:0,wrong:0,times:[]};
+pr.seen++;if(good)pr.ok++;else{pr.wrong++;if(L.wrong.indexOf(q.id)<0)L.wrong.push(q.id)}
+pr.times.push(el);DB.prog[q.id]=pr;saveDB();
+var ch,goodPos=L.order.correctPos,i;
+for(i=0;i<4;i++){ch=document.getElementById("ch"+i);ch.disabled=true;
+if(i===goodPos)ch.classList.add("ok");else if(i===p)ch.classList.add("ko")}
+document.getElementById("fb").innerHTML=feedbackHTML(q,p);
+window.scrollTo(0,document.body.scrollHeight);
+}
+function rLearnEnd(){
+var L=S.learn,total=L.queue.length,wr=L.wrong.length;
+screen_.innerHTML=notice()+'<div class="card center"><h2>Serie terminee</h2>'+
+'<div class="big">'+(total-wr)+' / '+total+'</div>'+
+'<p class="mut">'+wr+' question(s) a revoir</p>'+
+(wr?'<button class="btn" data-act="redoSessionWrong">Refaire les '+wr+' question(s) ratee(s)</button>':'')+
+'<button class="btn sec" data-act="go" data-v="learn">Nouvelle serie</button>'+
+'<button class="btn sec" data-act="go" data-v="home">Accueil</button></div>';
+S.view="learnEnd";
+}
+
+/* ---------- EXAMEN ---------- */
+var EXAM_MIN=30;
+function rExamHome(){
+var resume=examLoad();
+screen_.innerHTML=notice()+'<div class="card"><h2>Mode Examen</h2>'+
+'<p class="mut">30 minutes, '+Math.min(30,QUESTIONS.length)+' questions (tirage aleatoire proportionnel aux categories). Aucune correction pendant l\'epreuve. Vous pouvez passer une question et y revenir. L\'examen est sauvegarde automatiquement : en cas de rechargement, il reprend avec le temps restant.</p>'+
+(resume?'<button class="btn warn" data-act="resumeExam">Reprendre l\'examen en cours</button>':'')+
+'<button class="btn" data-act="startExam">'+(resume?'Abandonner et recommencer':'Commencer l\'examen')+'</button></div>';
+}
+function newExam(){
+var set=buildExamSet(QUESTIONS,30);
+var ex={ids:set.map(function(q){return q.id}),orders:{},answers:{},idx:0,durationMs:EXAM_MIN*60000,endAt:Date.now()+EXAM_MIN*60000,remainingMs:EXAM_MIN*60000};
+set.forEach(function(q){ex.orders[q.id]=shuffleChoices(q)});
+return ex;
+}
+function startExamFresh(){S.exam=newExam();examSave(S.exam);S.view="examq";render()}
+function persistExam(){var e=S.exam;if(!e)return;e.remainingMs=Math.max(0,e.endAt-Date.now());examSave(e)}
+function rExamQ(){
+var e=S.exam,q=qById(e.ids[e.idx]);
+if(!q){S.view="recap";render();return}
+stopTick();
+var ord=e.orders[q.id],labels=["A","B","C","D"];
+var h=notice()+'<div class="card"><div class="meta"><span class="tag">Question '+(e.idx+1)+' / '+e.ids.length+'</span>'+
+'<span class="timer" id="etimer">--:--</span><span class="tag">restantes : '+e.ids.filter(function(id){return e.answers[id]==null}).length+'</span></div>';
+h+='<div class="bar"><i style="width:'+Math.round(100*e.idx/e.ids.length)+'%"></i></div>';
+h+='<div class="enonce">'+esc(q.enonce)+'</div><div class="choices">';
+for(var p=0;p<4;p++){var sel=e.answers[q.id]===p?' style="border-color:var(--acc)"':'';
+h+='<button class="choice" data-act="examPick" data-p="'+p+'"'+sel+'><span class="lab">'+labels[p]+'</span><span>'+esc(q.choix[ord.order[p]])+'</span></button>'}
+h+='</div><div class="row"><button class="btn sec" data-act="examSkip">Passer</button>'+
+'<button class="btn sec" data-act="goRecap">Vue d\'ensemble</button></div></div>';
+screen_.innerHTML=h;
+S.tick=setInterval(function(){
+var rem=e.endAt-Date.now();var t=document.getElementById("etimer");
+if(t)t.textContent=fmt(rem/1000);
+if(rem<=0){finishExam(true)}
+},500);
+}
+function finishExam(auto){
+var e=S.exam;if(!e)return;stopTick();
+e.remainingMs=Math.max(0,e.endAt-Date.now());
+var used=Math.round((e.durationMs-e.remainingMs)/1000);
+var ok=0,ko=0,skip=0,perCat={},errors=[],i;
+for(i=0;i<e.ids.length;i++){var id=e.ids[i],q=qById(id);var a=e.answers[id];
+var c=q.categorie;if(!perCat[c])perCat[c]={ok:0,tot:0};perCat[c].tot++;
+if(a==null){skip++;errors.push({q:q,pick:-1})}
+else if(a===e.orders[id].correctPos){ok++;perCat[c].ok++}
+else{ko++;errors.push({q:q,pick:a})}}
+var res={date:new Date().toISOString(),n:e.ids.length,ok:ok,ko:ko,skip:skip,used:used,auto:!!auto,
+perCat:perCat,errors:errors.map(function(x){return{id:x.q.id,pick:x.pick}}),orders:e.orders};
+DB.exams.push(res);saveDB();examSave(null);
+S.results={res:res,full:errors};S.exam=null;S.view="results";render();
+}
+function rRecap(){
+var e=S.exam,h=notice()+'<div class="card"><h2>Vue d\'ensemble</h2><p class="mut">Vert = repondu. Touchez un numero pour y aller.</p><div class="grid">';
+for(var i=0;i<e.ids.length;i++){var st=e.answers[e.ids[i]]!=null?"done":"";
+h+='<button class="'+st+(i===e.idx?" cur":"")+'" data-act="jumpQ" data-i="'+i+'">'+(i+1)+'</button>'}
+h+='</div><div class="row"><button class="btn sec" data-act="backQ">Retour a la question</button>'+
+'<button class="btn warn" data-act="endExam">Terminer l\'examen</button></div></div>';
+screen_.innerHTML=h;
+}
+function rResults(){
+var r=S.results.res;
+var pct=Math.round(100*r.ok/r.n);
+var h=notice()+'<div class="card center"><h2>'+(r.auto?"Temps ecoule - ":"")+'Resultats</h2>'+
+'<div class="big">'+r.ok+' / '+r.n+'</div><p>'+pct+' %</p>'+
+'<p class="mut">Temps utilise : '+fmt(r.used)+' - Reussies : '+r.ok+' - Ratees : '+r.ko+' - Non repondues : '+r.skip+'</p></div>';
+h+='<div class="card"><h3>Par categorie</h3><table><tr><th>Categorie</th><th>Reussies</th><th>Total</th></tr>';
+for(var c in r.perCat)h+='<tr><td>'+esc(catName(+c))+'</td><td>'+r.perCat[c].ok+'</td><td>'+r.perCat[c].tot+'</td></tr>';
+h+='</table></div>';
+if(S.results.full.length){h+='<div class="card"><h3>Erreurs et questions non repondues</h3>';
+S.results.full.forEach(function(x){var q=x.q;
+h+='<div class="fb bad" style="margin-bottom:12px"><b>['+esc(catName(q.categorie))+']</b> '+esc(q.enonce)+
+'<div style="margin-top:6px">Bonne reponse : <b>'+esc(q.choix[q.bonne])+'</b></div>'+
+(x.pick>=0&&q.faux?'<div class="kbox"><b>Votre erreur :</b> '+esc(q.faux[S.results.res.orders[q.id].order[x.pick]])+'</div>':'<div class="kbox"><b>Non repondue.</b></div>')+
+'<h3>Explication</h3><ol>'+q.explication.map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ol>'+
+'<div class="kbox"><b>Methode :</b> '+esc(q.methode)+'</div><div class="kbox"><b>Piege :</b> '+esc(q.piege)+'</div><div class="kbox"><b>A retenir :</b> '+esc(q.regle)+'</div></div>'});
+h+='</div>'}
+h+='<div class="card"><button class="btn" data-act="go" data-v="home">Accueil</button><button class="btn sec" data-act="go" data-v="exam">Refaire un examen</button></div>';
+screen_.innerHTML=h;
+}
+</script>
+<script>
+/* ---------- FICHES DE METHODE ---------- */
+var FICHES=[
+["Suites numeriques",["1) Cherchez d'abord l'ecart entre deux termes voisins.","2) Si l'ecart change, testez multiplication ou division.","3) Regardez si deux regles alternent (une sur deux positions).","4) Les ecarts peuvent augmenter regulierement (+1 de plus a chaque pas).","5) Pensez aux carres, cubes et doubles (1, 4, 9, 16...)."]],
+["Suites alphabetiques",["1) Convertissez les lettres en positions (A=1 ... Z=26).","2) Cherchez l'ecart comme pour les nombres.","3) Attention aux alternances de deux regles.","4) Surveillez les lettres sautees et le retour au debut apres Z."]],
+["Intrus et classements",["1) Cherchez la propriete commune aux autres elements.","2) Testez plusieurs categories : parite, multiples, alphabet, sens, forme.","3) Verifiez que TOUS les autres respectent la propriete avant de valider."]],
+["Deduction logique",["1) Separez les informations une par une.","2) Reperez les mots tous / certains / aucun / toujours / jamais.","3) N'inventez rien : ne retenez que ce qui est necessairement vrai.","4) Pour les ordres et classements, faites un tableau ou un schema."]],
+["Comparaison de symboles et chiffres",["1) Lisez les deux series dans le meme ordre.","2) Reperez la premiere difference, caractere par caractere.","3) Attention aux chiffres proches (6/9, 3/8) et aux inversions."]],
+["Concentration et rapidite",["1) Lisez la consigne en entier avant de commencer.","2) Identifiez le critere exact (quel chiffre, quel groupe).","3) Ne comptez jamais deux fois le meme element.","4) Verifiez rapidement avant de valider."]]
+];
+function rFiches(){
+var h=notice()+'<div class="card"><h2>Fiches de methode</h2><p class="mut">Les reflexes a avoir pour chaque type de question.</p></div>';
+FICHES.forEach(function(f){h+='<div class="card fiche"><h3>'+esc(f[0])+'</h3><ul>'+f[1].map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ul></div>'});
+screen_.innerHTML=h;
+}
+
+/* ---------- TABLEAU DE BORD ---------- */
+function rDash(){
+var seen=0,ok=0,tSum=0,tN=0,perCat={},review=[];
+for(var id in DB.prog){var p=DB.prog[id],q=qById(+id);if(!q)continue;
+seen+=p.seen;ok+=p.ok;p.times.forEach(function(t){tSum+=t;tN++});
+var c=q.categorie;if(!perCat[c])perCat[c]={seen:0,ok:0};perCat[c].seen+=p.seen;perCat[c].ok+=p.ok;
+if(p.wrong>0)review.push(q)}
+var h=notice()+'<div class="card"><h2>Tableau de bord</h2>'+
+'<div class="row" style="text-align:center"><div style="flex:1"><div class="big">'+ok+'</div><div class="mut">reussies</div></div>'+
+'<div style="flex:1"><div class="big">'+(seen-ok)+'</div><div class="mut">ratees</div></div>'+
+'<div style="flex:1"><div class="big">'+(seen?Math.round(100*ok/seen):0)+'%</div><div class="mut">progression</div></div>'+
+'<div style="flex:1"><div class="big">'+(tN?fmt(tSum/tN):"--")+'</div><div class="mut">temps moyen</div></div></div></div>';
+h+='<div class="card"><h3>Score par categorie</h3><table><tr><th>Categorie</th><th>Reussite</th><th>Statut</th></tr>';
+for(var c in perCat){var pc=perCat[c],r=Math.round(100*pc.ok/pc.seen);
+h+='<tr><td>'+esc(catName(+c))+'</td><td>'+r+' % ('+pc.ok+'/'+pc.seen+')</td><td>'+(r>=80?"Maitrisee":r<60?"A ameliorer":"En cours")+'</td></tr>'}
+h+='</table></div>';
+if(review.length){h+='<div class="card"><h3>Questions a revoir ('+review.length+')</h3><div class="cats">';
+review.slice(0,10).forEach(function(q){h+='<button class="btn sec" data-act="redoOne" data-id="'+q.id+'">['+esc(catName(q.categorie))+'] '+esc(q.enonce.split("\n")[0])+'</button>'});
+h+='</div></div>'}
+h+='<div class="card"><h3>Historique des examens</h3>';
+if(!DB.exams.length)h+='<p class="mut">Aucun examen pour le moment.</p>';
+else{h+='<table><tr><th>Date</th><th>Score</th><th>%</th><th>Temps</th></tr>';
+DB.exams.slice(-10).reverse().forEach(function(e){var d=new Date(e.date);
+h+='<tr><td>'+d.toLocaleDateString("fr-FR")+' '+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</td><td>'+e.ok+'/'+e.n+'</td><td>'+Math.round(100*e.ok/e.n)+'%</td><td>'+fmt(e.used)+'</td></tr>'});
+h+='</table>'}
+h+='</div><div class="card"><button class="btn warn" data-act="resetProg">Recommencer ma progression</button></div>';
+screen_.innerHTML=h;
+}
+
+/* ---------- ACTIONS ---------- */
+function act(a,el){
+if(a==="go")go(el.getAttribute("data-v"));
+else if(a==="startLearn"){var c=document.getElementById("selCat").value,l=document.getElementById("selLvl").value;
+startLearn(c==="all"?"all":+c,l==="all"?"all":+l)}
+else if(a==="answer")doAnswer(+el.getAttribute("data-p"));
+else if(a==="nextQ"){var L=S.learn;L.idx++;L.order=null;L.answered=false;
+if(L.idx>=L.queue.length){stopTick();rLearnEnd()}else{render()}}
+else if(a==="toggleFb"){var f=document.querySelector("#fb .fb");if(f)f.style.display=f.style.display==="none"?"":"none"}
+else if(a==="redoWrong"){var ids=[];for(var id in DB.prog)if(DB.prog[id].wrong>0)ids.push(+id);
+if(!ids.length){alert("Aucune question ratee pour le moment.");return}startLearn("all","all",ids)}
+else if(a==="redoSessionWrong"){startLearn("all","all",S.learn.wrong.slice())}
+else if(a==="redoOne"){startLearn("all","all",[+el.getAttribute("data-id")])}
+else if(a==="startExam"){var r=examLoad();if(r&&!confirm("Abandonner l'examen en cours et recommencer ?"))return;startExamFresh()}
+else if(a==="resumeExam"){var e=examLoad();if(!e){alert("Aucun examen en cours.");return}
+e.endAt=Date.now()+(e.remainingMs||0);S.exam=e;S.view="examq";render()}
+else if(a==="examPick"){var ex=S.exam,q=qById(ex.ids[ex.idx]);ex.answers[q.id]=+el.getAttribute("data-p");
+persistExam();ex.idx++;if(ex.idx>=ex.ids.length){S.view="recap"}render()}
+else if(a==="examSkip"){var ex2=S.exam;ex2.idx++;persistExam();if(ex2.idx>=ex2.ids.length){S.view="recap"}render()}
+else if(a==="jumpQ"){S.exam.idx=+el.getAttribute("data-i");S.view="examq";render()}
+else if(a==="backQ"){S.view="examq";render()}
+else if(a==="goRecap"){persistExam();S.view="recap";render()}
+else if(a==="endExam"){if(confirm("Terminer l'examen et voir les resultats ?"))finishExam(false)}
+else if(a==="resetProg"){if(confirm("Effacer toute votre progression et l'historique des examens ?")){DB=blankStore();saveDB();render()}}
+}
+function init(){
+screen_=document.getElementById("screen");nav_=document.getElementById("nav");
+document.addEventListener("click",function(ev){var t=ev.target.closest("[data-act]");if(t){act(t.getAttribute("data-act"),t);return}
+var g=ev.target.closest("[data-go]");if(g)go(g.getAttribute("data-go"))});
+window.addEventListener("beforeunload",function(){persistExam()});
+go("home");
+}
+if(typeof document!=="undefined"&&document.getElementById){init()}
+</script>
+</body>
+</html>
