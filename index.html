@@ -334,7 +334,7 @@ piege:"Répondre S en continuant la série M, O, Q : ce n'est pas le bon tour.",
 regle:"Suite qui sautille = deux suites entrelacées.",
 faux:["","F = +1 : la série A, C, E monte de 2.","S : c'est le terme suivant de l'AUTRE série (Q+2).","H = +3 : la série monte de 2."]},
 {id:40,categorie:1,niveau:2,temps:50,enonce:"Complétez la suite : V - X - Z - B - ?",choix:["D","C","E","A"],bonne:0,
-explication:["On avance de 2 : V=23, X=25, Z=26... puis on repart au début : B=2.","Après Z, on recommence à A.","B + 2 = D."],
+explication:["On avance de 2 : V=22, X=24, Z=26... puis on repart au début : B=2.","Après Z, on recommence à A.","B + 2 = D."],
 methode:"Après Z, compter A comme 27 : 26+2=28, 28-26=2 = B ; puis 2+2=4 = D.",
 piege:"S'arrêter à Z et ne pas faire le retour au début de l'alphabet.",
 regle:"Après Z, on repart à A : le comptage continue.",
@@ -723,7 +723,7 @@ methode:"Vérifier les deux bornes pour chaque horaire : après ou à 8 h 00 ET 
 piege:"Compter 9 h 00 : la borne haute est exclue.",
 regle:"Lisez les bornes : inclus ou exclu, ça change le compte.",
 faux:["","2 : il en manque un.","4 : 9 h 00 est exclu.","5 : 7 h 45 et 7 h 59 sont avant 8 h 00."]},
-{id:105,categorie:5,niveau:2,temps:30,enonce:"Combien de fois le chiffre 9 apparaît-il entre 90 et 99 inclus (numéros de quais) ?",choix:["11","10","12","20"],bonne:0,
+{id:105,categorie:5,niveau:2,temps:30,enonce:"Combien de fois le chiffre 9 est-il écrit au total en listant les numéros de quais de 90 à 99 inclus ?",choix:["11","10","12","20"],bonne:0,
 explication:["Chaque nombre de 90 à 99 commence par 9 : 10 fois.","Le 99 a un 2e 9 : +1.","Total : 11."],
 methode:"Compter les dizaines (10 neuf) puis les unités (seul 99).",
 piege:"Répondre 10 en oubliant le deuxième 9 de 99.",
@@ -735,8 +735,8 @@ methode:"Balayer chaque mot lettre par lettre, marquer oui/non, compter les oui.
 piege:"Rater le T de TICKET (au milieu) ou de STATION.",
 regle:"Un critère, tous les mots, une marque chacun.",
 faux:["","3 : un mot avec T a été raté.","5 : l'un des mots comptés n'a pas de T.","2 : la moitié des mots ont un T, il y en a 4."]},
-{id:107,categorie:5,niveau:2,temps:35,enonce:"Comptez les groupes de TROIS symboles identiques qui se suivent :\n● ● ● ○ ● ● ○ ○ ● ● ● ● ○",choix:["2","1","3","4"],bonne:0,
-explication:["Groupe 1 : ●●● (positions 1-3).","Puis ○, ●●, ○○ : aucun triple.","Fin : ●●●● (positions 9-12) = UN groupe d'au moins trois.","Total : 2 groupes."],
+{id:107,categorie:5,niveau:2,temps:35,enonce:"Comptez les blocs d'au moins trois symboles identiques consécutifs (un bloc de 4 compte pour un seul bloc) :\n● ● ● ○ ● ● ○ ○ ● ● ● ● ○",choix:["2","1","3","4"],bonne:0,
+explication:["Bloc 1 : ●●● (positions 1-3), 3 symboles identiques consécutifs.","Puis ○, ●●, ○○ : aucun bloc de trois.","Fin : ●●●● (positions 9-12) = UN bloc d'au moins trois (il ne compte pas deux fois).","Total : 2 blocs."],
 methode:"Découper la série en blocs de même symbole, puis compter les blocs de 3 ou plus.",
 piege:"Compter les quatre ● de la fin comme deux groupes : c'est UN bloc.",
 regle:"Un bloc de 4 = un seul groupe.",
@@ -753,7 +753,7 @@ methode:"Appliquer les critères l'un après l'autre : d'abord pairs, puis > 20.
 piege:"Compter 18 et 8 : ils sont pairs mais pas plus grands que 20.",
 regle:"Deux critères = deux filtres successifs.",
 faux:["","2 : il en manque un.","4 : un nombre >20 n'est pas pair, ou un pair n'est pas >20.","5 : c'est le nombre de pairs sans le 2e critère."]},
-{id:110,categorie:5,niveau:3,temps:45,enonce:"Combien de fois le motif A B A apparaît-il ?\nA B A C A B A B A D",choix:["3","2","4","1"],bonne:0,
+{id:110,categorie:5,niveau:3,temps:45,enonce:"Combien de fois le motif A B A apparaît-il (les motifs peuvent se chevaucher) ?\nA B A C A B A B A D",choix:["3","2","4","1"],bonne:0,
 explication:["Cherchez A-B-A en glissant : positions 1-3 (ABA ✓), 2-4 (BAC ✗), 3-5 (ACA ✗), 4-6 (CAB ✗), 5-7 (ABA ✓), 6-8 (BAB ✗), 7-9 (ABA ✓), 8-10 (BAD ✗).","Total : 3."],
 methode:"Faire glisser une fenêtre de 3 lettres et noter chaque ABA.",
 piege:"Rater les motifs qui se chevauchent (positions 5-7 et 7-9 partagent le A du milieu).",
@@ -1185,7 +1185,8 @@ function feedbackHTML(q,pickPos){
 var good=pickPos===S.learn.order.correctPos;
 var labels=["A","B","C","D"];
 var h='<div class="fb '+(good?"good":"bad")+'"><b>'+(good?"Bonne réponse !":"Mauvaise réponse.")+'</b>';
-h+='<div style="margin-top:6px">La bonne réponse était : <b>'+labels[S.learn.order.correctPos]+'. '+esc(q.choix[q.bonne])+'</b></div>';
+var goodLab=labels[S.learn.order.correctPos],goodTxt=q.choix[q.bonne];
+h+='<div style="margin-top:6px">La bonne réponse était : <b>'+goodLab+(goodTxt===goodLab?'':'. '+esc(goodTxt))+'</b></div>';
 if(!good&&q.faux){var origChosen=S.learn.order.order[pickPos];var why=q.faux[origChosen];if(why)h+='<div class="kbox"><b>Pourquoi votre réponse est fausse :</b> '+esc(why)+'</div>'}
 h+='<h3>Explication pas à pas</h3><ol>';
 for(var i=0;i<q.explication.length;i++)h+='<li>'+esc(q.explication[i])+'</li>';
