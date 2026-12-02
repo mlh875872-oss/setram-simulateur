@@ -59,6 +59,8 @@ th{color:var(--mut);font-weight:600;font-size:.9rem;text-transform:uppercase}
 select{width:100%;padding:15px;min-height:56px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-size:1.1rem;margin-top:6px}
 .notice{background:#422006;border:1px solid var(--warn);border-radius:10px;padding:12px;font-size:1rem;margin-bottom:12px}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:1.15em;letter-spacing:1px}
+.fig{background:#f8fafc;border-radius:12px;padding:14px;margin-top:12px;text-align:center;overflow-x:auto}
+.fig svg{max-width:100%;height:auto}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:16px}
 @media(max-width:480px){html{font-size:17px}}
 </style>
@@ -90,7 +92,8 @@ const CATS = [
 "Intrus et classements",
 "Déduction logique",
 "Comparaison de symboles et chiffres",
-"Concentration et rapidite"
+"Concentration et rapidité",
+"Matrices et dominos"
 ];
 const QUESTIONS = [
 {id:1,categorie:0,niveau:1,temps:30,enonce:"Complétez la suite : 4 - 9 - 14 - 19 - ?",choix:["24","23","25","29"],bonne:0,
@@ -764,7 +767,302 @@ explication:["Découpez en blocs de chiffres identiques : 55 - 222 - 8 - 99 - 44
 methode:"Découper d'abord en blocs, puis ne garder que les blocs de 2 ou plus.",
 piege:"Compter les paires à l'intérieur de 4444 : un bloc de 4 reste UN groupe.",
 regle:"Un bloc de n chiffres identiques = un seul groupe.",
-faux:["","3 : le bloc 4444 a été oublié, ou le 99.","5 : le 8 est seul, il ne forme pas un groupe.","7 : on compte les groupes, pas les paires."]}
+faux:["","3 : le bloc 4444 a été oublié, ou le 99.","5 : le 8 est seul, il ne forme pas un groupe.","7 : on compte les groupes, pas les paires."]},
+{
+  "id": 113,
+  "categorie": 6,
+  "niveau": 1,
+  "temps": 40,
+  "fig": "d1",
+  "enonce": "Quel domino complète la série ?",
+  "choix": [
+   "4|0",
+   "5|0",
+   "3|1",
+   "4|1"
+  ],
+  "bonne": 0,
+  "explication": [
+   "La partie haute monte de 1 : 1, 2, 3, donc 4.",
+   "La partie basse reste à 0.",
+   "Réponse : 4|0."
+  ],
+  "methode": "Lire chaque moitié de domino séparément : haut puis bas.",
+  "piege": "Changer la moitié basse alors qu'elle ne bouge pas.",
+  "regle": "Un domino = deux suites indépendantes, haut et bas.",
+  "faux": [
+   "",
+   "5|0 : le haut monte de 1, pas de 2.",
+   "3|1 : le haut continue (4) et le bas reste 0.",
+   "4|1 : le bas reste 0."
+  ],
+  "figure": "<svg width=\"272\" height=\"110\" viewBox=\"0 0 272 110\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"22\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(68,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"12\" r=\"5\" fill=\"#111\"/><circle cx=\"42\" cy=\"32\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(136,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"34\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(204,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"30\" y=\"62\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">?</text></svg></g></svg>"
+ },
+ {
+  "id": 114,
+  "categorie": 6,
+  "niveau": 1,
+  "temps": 40,
+  "fig": "d2",
+  "enonce": "Quel domino complète la série ?",
+  "choix": [
+   "4|4",
+   "5|5",
+   "4|5",
+   "3|3"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Les deux moitiés montent de 1 en même temps : 1|1, 2|2, 3|3.",
+   "La suivante : 4|4."
+  ],
+  "methode": "Quand les deux moitiés bougent pareil, une seule règle suffit.",
+  "piege": "Répondre 5|5 en comptant un cran de trop.",
+  "regle": "Même valeur des deux côtés : doubles qui montent de 1.",
+  "faux": [
+   "",
+   "5|5 : on monte de 1, pas de 2.",
+   "4|5 : les deux moitiés sont toujours égales.",
+   "3|3 : c'est le domino précédent."
+  ],
+  "figure": "<svg width=\"272\" height=\"110\" viewBox=\"0 0 272 110\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(68,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"12\" r=\"5\" fill=\"#111\"/><circle cx=\"42\" cy=\"32\" r=\"5\" fill=\"#111\"/><circle cx=\"18\" cy=\"67\" r=\"5\" fill=\"#111\"/><circle cx=\"42\" cy=\"87\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(136,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"65\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"89\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(204,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"30\" y=\"62\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">?</text></svg></g></svg>"
+ },
+ {
+  "id": 115,
+  "categorie": 6,
+  "niveau": 2,
+  "temps": 50,
+  "fig": "d3",
+  "enonce": "Quel domino complète la série ?",
+  "choix": [
+   "4|7",
+   "4|6",
+   "5|7",
+   "3|7"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Haut : 1, 2, 3, donc 4 (+1).",
+   "Bas : 1, 3, 5, donc 7 (+2).",
+   "Réponse : 4|7."
+  ],
+  "methode": "Deux rythmes différents : notez l'écart de chaque moitié.",
+  "piege": "Mettre +1 aussi en bas (4|6).",
+  "regle": "Chaque moitié a son propre écart.",
+  "faux": [
+   "",
+   "4|6 : le bas monte de 2, pas de 1.",
+   "5|7 : le haut monte de 1, pas de 2.",
+   "3|7 : le haut continue de monter : 4."
+  ],
+  "figure": "<svg width=\"272\" height=\"110\" viewBox=\"0 0 272 110\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(68,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"12\" r=\"5\" fill=\"#111\"/><circle cx=\"42\" cy=\"32\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"65\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"89\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(136,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"65\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"65\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"89\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"89\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(204,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"30\" y=\"62\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">?</text></svg></g></svg>"
+ },
+ {
+  "id": 116,
+  "categorie": 6,
+  "niveau": 2,
+  "temps": 50,
+  "fig": "d4",
+  "enonce": "Quel domino complète la série ?",
+  "choix": [
+   "3|4",
+   "2|4",
+   "3|3",
+   "4|4"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Haut : 6, 5, 4, donc 3 (-1).",
+   "Bas : 1, 2, 3, donc 4 (+1).",
+   "Réponse : 3|4."
+  ],
+  "methode": "Les deux moitiés peuvent aller en sens opposés : notez la flèche de chacune.",
+  "piege": "Faire descendre aussi le bas (3|3).",
+  "regle": "Une moitié peut descendre pendant que l'autre monte.",
+  "faux": [
+   "",
+   "2|4 : le haut descend de 1 seulement.",
+   "3|3 : le bas monte, il ne descend pas.",
+   "4|4 : le haut descend : 3."
+  ],
+  "figure": "<svg width=\"272\" height=\"110\" viewBox=\"0 0 272 110\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"17\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"17\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"17\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(68,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"18\" cy=\"67\" r=\"5\" fill=\"#111\"/><circle cx=\"42\" cy=\"87\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(136,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"17\" cy=\"12\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"12\" r=\"5\" fill=\"#111\"/><circle cx=\"17\" cy=\"32\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"32\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"65\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"89\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(204,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"30\" y=\"62\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">?</text></svg></g></svg>"
+ },
+ {
+  "id": 117,
+  "categorie": 6,
+  "niveau": 3,
+  "temps": 55,
+  "fig": "d5",
+  "enonce": "Quel domino complète la série ?",
+  "choix": [
+   "3|2",
+   "2|1",
+   "3|3",
+   "2|2"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Haut : 6, 5, 4, donc 3 (-1).",
+   "Bas : 5, 4, 3, donc 2 (-1).",
+   "Réponse : 3|2."
+  ],
+  "methode": "Deux suites qui descendent en parallèle : même écart, deux niveaux.",
+  "piege": "Descendre jusqu'à 1 trop vite (2|1).",
+  "regle": "Vérifiez chaque moitié avec son propre dernier chiffre.",
+  "faux": [
+   "",
+   "2|1 : on descend d'un seul cran.",
+   "3|3 : le bas continue de descendre : 2.",
+   "2|2 : le haut est 3 (6,5,4,3)."
+  ],
+  "figure": "<svg width=\"272\" height=\"110\" viewBox=\"0 0 272 110\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"17\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"17\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"17\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"65\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"65\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"89\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"89\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(68,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"10\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"22\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"34\" r=\"5\" fill=\"#111\"/><circle cx=\"17\" cy=\"67\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"67\" r=\"5\" fill=\"#111\"/><circle cx=\"17\" cy=\"87\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"87\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(136,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"6\" y1=\"55\" x2=\"54\" y2=\"55\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"17\" cy=\"12\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"12\" r=\"5\" fill=\"#111\"/><circle cx=\"17\" cy=\"32\" r=\"5\" fill=\"#111\"/><circle cx=\"43\" cy=\"32\" r=\"5\" fill=\"#111\"/><circle cx=\"16\" cy=\"65\" r=\"5\" fill=\"#111\"/><circle cx=\"30\" cy=\"77\" r=\"5\" fill=\"#111\"/><circle cx=\"44\" cy=\"89\" r=\"5\" fill=\"#111\"/></svg></g><g transform=\"translate(204,0)\"><svg width=\"60\" height=\"110\" viewBox=\"0 0 60 110\"><rect x=\"2\" y=\"2\" width=\"56\" height=\"106\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"30\" y=\"62\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">?</text></svg></g></svg>"
+ },
+ {
+  "id": 118,
+  "categorie": 6,
+  "niveau": 1,
+  "temps": 45,
+  "fig": "m1",
+  "enonce": "Dans cette grille, chaque ligne et chaque colonne totalise 15. Quel nombre manque ?",
+  "choix": [
+   "8",
+   "6",
+   "9",
+   "7"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Dernière ligne : 4 + 3 + ? = 15.",
+   "? = 15 - 7 = 8.",
+   "Vérification colonne 3 : 6 + 1 + 8 = 15. Ca colle."
+  ],
+  "methode": "Utiliser la ligne complète la plus simple, puis vérifier avec la colonne.",
+  "piege": "Oublier de vérifier avec la colonne après le calcul.",
+  "regle": "Somme magique : total moins les deux cases connues.",
+  "faux": [
+   "",
+   "6 : 4+3+6 = 13, pas 15.",
+   "9 : 4+3+9 = 16, pas 15.",
+   "7 : 4+3+7 = 14, pas 15."
+  ],
+  "figure": "<svg width=\"162\" height=\"162\" viewBox=\"0 0 162 162\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">2</text><rect x=\"56\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">7</text><rect x=\"110\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">6</text><rect x=\"2\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">9</text><rect x=\"56\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">5</text><rect x=\"110\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">1</text><rect x=\"2\" y=\"110\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">4</text><rect x=\"56\" y=\"110\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">3</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">?</text></svg>"
+ },
+ {
+  "id": 119,
+  "categorie": 6,
+  "niveau": 2,
+  "temps": 50,
+  "fig": "m2",
+  "enonce": "Dans chaque ligne de cette grille, la 3e case est la somme des deux premières. Quel nombre manque ?",
+  "choix": [
+   "7",
+   "6",
+   "8",
+   "12"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Ligne 1 : 2 + 3 = 5. Ligne 2 : 4 + 1 = 5. La règle tient.",
+   "Ligne 3 : 3 + 4 = 7."
+  ],
+  "methode": "Trouver la règle sur les lignes complètes, puis l'appliquer à la ligne trouée.",
+  "piege": "Additionner la colonne (3+4 en lisant verticalement) : la règle est par ligne.",
+  "regle": "Lisez la règle sur les lignes complètes avant de calculer.",
+  "faux": [
+   "",
+   "6 : 3+4 = 7, pas 6.",
+   "8 : 3+4 = 7, pas 8.",
+   "12 : la règle est une somme par ligne, pas un produit."
+  ],
+  "figure": "<svg width=\"162\" height=\"162\" viewBox=\"0 0 162 162\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">2</text><rect x=\"56\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">3</text><rect x=\"110\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">5</text><rect x=\"2\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">4</text><rect x=\"56\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">1</text><rect x=\"110\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">5</text><rect x=\"2\" y=\"110\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">3</text><rect x=\"56\" y=\"110\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">4</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">?</text></svg>"
+ },
+ {
+  "id": 120,
+  "categorie": 6,
+  "niveau": 3,
+  "temps": 55,
+  "fig": "m3",
+  "enonce": "Dans chaque ligne de cette grille, on double d'une case à la suivante. Quel nombre manque ?",
+  "choix": [
+   "20",
+   "15",
+   "25",
+   "10"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Ligne 1 : 2, 4, 8 (x2). Ligne 2 : 3, 6, 12 (x2).",
+   "Ligne 3 : 5, 10, donc 20."
+  ],
+  "methode": "Comparer les cases d'une même ligne : ici chaque case vaut le double de la précédente.",
+  "piege": "Ajouter 5 (15) au lieu de doubler : relisez la ligne 1 pour trouver la règle.",
+  "regle": "Ligne par ligne : même opération d'une case à l'autre.",
+  "faux": [
+   "",
+   "15 = +5 : la règle est x2.",
+   "25 = x5 : la règle est x2.",
+   "10 : c'est la case du milieu, il faut encore doubler."
+  ],
+  "figure": "<svg width=\"162\" height=\"162\" viewBox=\"0 0 162 162\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">2</text><rect x=\"56\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">4</text><rect x=\"110\" y=\"2\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"36\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">8</text><rect x=\"2\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">3</text><rect x=\"56\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">6</text><rect x=\"110\" y=\"56\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"90\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">12</text><rect x=\"2\" y=\"110\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"27\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">5</text><rect x=\"56\" y=\"110\" width=\"50\" height=\"50\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"81\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">10</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"135\" y=\"144\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">?</text></svg>"
+ },
+ {
+  "id": 121,
+  "categorie": 6,
+  "niveau": 2,
+  "temps": 45,
+  "fig": "f1",
+  "enonce": "La flèche tourne d'un quart de tour dans le sens des aiguilles d'une montre à chaque étape. Quelle flèche manque ?",
+  "choix": [
+   "←",
+   "↑",
+   "→",
+   "↓"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Sens des aiguilles d'une montre : haut, droite, bas...",
+   "Après le bas vient la gauche : ←."
+  ],
+  "methode": "Suivre la rotation du doigt : haut > droite > bas > gauche.",
+  "piege": "Tourner dans le mauvais sens (répondre →).",
+  "regle": "Quart de tour horaire : ↑ → ↓ ← ↑.",
+  "faux": [
+   "",
+   "↑ : on ne revient pas encore au début, il manque la gauche.",
+   "→ : c'est la 2e position, pas la 4e.",
+   "↓ : c'est la 3e position, pas la 4e."
+  ],
+  "figure": "<svg width=\"280\" height=\"70\" viewBox=\"0 0 280 70\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,0)\"><rect x=\"4\" y=\"4\" width=\"62\" height=\"62\" rx=\"8\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><g transform=\"rotate(0 35 35)\"><line x1=\"35\" y1=\"52\" x2=\"35\" y2=\"18\" stroke=\"#0284c7\" stroke-width=\"5\"/><polygon points=\"35,10 25,24 45,24\" fill=\"#0284c7\"/></g></g><g transform=\"translate(70,0)\"><rect x=\"4\" y=\"4\" width=\"62\" height=\"62\" rx=\"8\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><g transform=\"rotate(90 35 35)\"><line x1=\"35\" y1=\"52\" x2=\"35\" y2=\"18\" stroke=\"#0284c7\" stroke-width=\"5\"/><polygon points=\"35,10 25,24 45,24\" fill=\"#0284c7\"/></g></g><g transform=\"translate(140,0)\"><rect x=\"4\" y=\"4\" width=\"62\" height=\"62\" rx=\"8\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><g transform=\"rotate(180 35 35)\"><line x1=\"35\" y1=\"52\" x2=\"35\" y2=\"18\" stroke=\"#0284c7\" stroke-width=\"5\"/><polygon points=\"35,10 25,24 45,24\" fill=\"#0284c7\"/></g></g><g transform=\"translate(210,0)\"><rect x=\"4\" y=\"4\" width=\"62\" height=\"62\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"35\" y=\"45\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">?</text></g></svg>"
+ },
+ {
+  "id": 122,
+  "categorie": 6,
+  "niveau": 3,
+  "temps": 50,
+  "fig": "f2",
+  "enonce": "À chaque étape, on ajoute un point dans le carré. Combien de points dans le carré manquant ?",
+  "choix": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "bonne": 0,
+  "explication": [
+   "Comptez : 1 point, 2 points, 3 points.",
+   "On ajoute un point à chaque étape : le carré manquant en a 4."
+  ],
+  "methode": "Compter les éléments de chaque cadre avant de chercher la règle.",
+  "piege": "Répondre 3 en recopiant le dernier carré visible.",
+  "regle": "Ajout d'un élément par étape : comptez, ne devinez pas.",
+  "faux": [
+   "",
+   "3 : c'est le carré précédent.",
+   "5 : on ajoute un seul point.",
+   "2 : la série monte : 1, 2, 3, 4."
+  ],
+  "figure": "<svg width=\"320 \" height=\"80\" viewBox=\"0 0 320 80\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(0,0)\"><rect x=\"5\" y=\"5\" width=\"70\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#0284c7\"/></g><g transform=\"translate(80,0)\"><rect x=\"5\" y=\"5\" width=\"70\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#0284c7\"/><circle cx=\"50\" cy=\"20\" r=\"8\" fill=\"#0284c7\"/></g><g transform=\"translate(160,0)\"><rect x=\"5\" y=\"5\" width=\"70\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#0284c7\"/><circle cx=\"50\" cy=\"20\" r=\"8\" fill=\"#0284c7\"/><circle cx=\"20\" cy=\"50\" r=\"8\" fill=\"#0284c7\"/></g><g transform=\"translate(240,0)\"><rect x=\"5\" y=\"5\" width=\"70\" height=\"70\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"40\" y=\"50\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">?</text></g></svg>"
+ }
 ];
 </script>
 <script>
@@ -868,7 +1166,9 @@ stopTick();
 var labels=["A","B","C","D"],h=notice()+'<div class="card">';
 h+='<div class="meta"><span class="tag">'+esc(catName(q.categorie))+'</span><span class="tag">Niveau '+q.niveau+'</span><span class="tag">Question '+(L.idx+1)+' / '+L.queue.length+'</span><span class="timer" id="qtimer">0:00</span><span class="tag">conseillé : '+q.temps+' s</span></div>';
 h+='<div class="bar"><i style="width:'+Math.round(100*L.idx/L.queue.length)+'%"></i></div>';
-h+='<div class="enonce">'+esc(q.enonce)+'</div><div class="choices">';
+h+='<div class="enonce">'+esc(q.enonce)+'</div>';
+if(q.figure)h+='<div class="fig">'+q.figure+'</div>';
+h+='<div class="choices">';
 for(var p=0;p<4;p++){var orig=L.order.order[p];
 h+='<button class="choice" data-act="answer" data-p="'+p+'" id="ch'+p+'"><span class="lab">'+labels[p]+'</span><span>'+esc(q.choix[orig])+'</span></button>'}
 h+='</div><div id="fb"></div>';
@@ -943,7 +1243,9 @@ var ord=e.orders[q.id],labels=["A","B","C","D"];
 var h=notice()+'<div class="card"><div class="meta"><span class="tag">Question '+(e.idx+1)+' / '+e.ids.length+'</span>'+
 '<span class="timer" id="etimer">--:--</span><span class="tag">restantes : '+e.ids.filter(function(id){return e.answers[id]==null}).length+'</span></div>';
 h+='<div class="bar"><i style="width:'+Math.round(100*e.idx/e.ids.length)+'%"></i></div>';
-h+='<div class="enonce">'+esc(q.enonce)+'</div><div class="choices">';
+h+='<div class="enonce">'+esc(q.enonce)+'</div>';
+if(q.figure)h+='<div class="fig">'+q.figure+'</div>';
+h+='<div class="choices">';
 for(var p=0;p<4;p++){var sel=e.answers[q.id]===p?' style="border-color:var(--acc)"':'';
 h+='<button class="choice" data-act="examPick" data-p="'+p+'"'+sel+'><span class="lab">'+labels[p]+'</span><span>'+esc(q.choix[ord.order[p]])+'</span></button>'}
 h+='</div><div class="row"><button class="btn sec" data-act="examSkip">Passer</button>'+
@@ -989,7 +1291,7 @@ for(var c in r.perCat)h+='<tr><td>'+esc(catName(+c))+'</td><td>'+r.perCat[c].ok+
 h+='</table></div>';
 if(S.results.full.length){h+='<div class="card"><h3>Erreurs et questions non répondues</h3>';
 S.results.full.forEach(function(x){var q=x.q;
-h+='<div class="fb bad" style="margin-bottom:12px"><b>['+esc(catName(q.categorie))+']</b> '+esc(q.enonce)+
+h+='<div class="fb bad" style="margin-bottom:12px"><b>['+esc(catName(q.categorie))+']</b> '+esc(q.enonce)+(q.figure?'<div class="fig">'+q.figure+'</div>':'')+
 '<div style="margin-top:6px">Bonne réponse : <b>'+esc(q.choix[q.bonne])+'</b></div>'+
 (x.pick>=0&&q.faux?'<div class="kbox"><b>Votre erreur :</b> '+esc(q.faux[S.results.res.orders[q.id].order[x.pick]])+'</div>':'<div class="kbox"><b>Non répondue.</b></div>')+
 '<h3>Explication</h3><ol>'+q.explication.map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ol>'+
@@ -1007,8 +1309,10 @@ var FICHES=[
 ["Intrus et classements",["1) Cherchez la propriété commune aux autres éléments.","2) Testez plusieurs catégories : parité, multiples, alphabet, sens, forme.","3) Vérifiez que TOUS les autres respectent la propriété avant de valider."]],
 ["Déduction logique",["1) Séparez les informations une par une.","2) Repérez les mots tous / certains / aucun / toujours / jamais.","3) N'inventez rien : ne retenez que ce qui est nécessairement vrai.","4) Pour les ordres et classements, faites un tableau ou un schéma."]],
 ["Comparaison de symboles et chiffres",["1) Lisez les deux séries dans le même ordre.","2) Repérez la première différence, caractère par caractère.","3) Attention aux chiffres proches (6/9, 3/8) et aux inversions."]],
-["Concentration et rapidite",["1) Lisez la consigne en entier avant de commencer.","2) Identifiez le critère exact (quel chiffre, quel groupe).","3) Ne comptez jamais deux fois le même élément.","4) Vérifiez rapidement avant de valider."]]
+["Concentration et rapidité",["1) Lisez la consigne en entier avant de commencer.","2) Identifiez le critère exact (quel chiffre, quel groupe).","3) Ne comptez jamais deux fois le même élément.","4) Vérifiez rapidement avant de valider."]]
+,["Matrices et dominos",["1) Séparez toujours les deux moitiés d'un domino : chacune a sa propre règle.","2) Dans une grille, lisez la règle sur les lignes (ou colonnes) complètes avant de calculer la case manquante.","3) Pour les figures : comptez les éléments, suivez les rotations (sens des aiguilles d'une montre), repérez ce qui s'ajoute ou disparaît.","4) Vérifiez votre réponse avec une deuxième ligne ou colonne."]]
 ];
+
 function rFiches(){
 var h=notice()+'<div class="card"><h2>Fiches de méthode</h2><p class="mut">Les réflexes à avoir pour chaque type de question.</p></div>';
 FICHES.forEach(function(f){h+='<div class="card fiche"><h3>'+esc(f[0])+'</h3><ul>'+f[1].map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ul></div>'});
